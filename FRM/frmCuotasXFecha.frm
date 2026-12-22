@@ -532,21 +532,16 @@ Private Sub Form_Load()
     dtpDesde.Value = Date
     dtpHasta.Value = Date
 End Sub
-
 Private Sub cmdBuscar_Click()
 If dtpHasta.Value < dtpDesde.Value Then MsgBox "Ingrese fechas validas", vbCritical, "Gestion Integral del Alumno": dtpDesde.SetFocus: Exit Sub
 If DateDiff("m", Date, dtpDesde.Value) > 1 Then MsgBox "No se puede realizar esta consulta", vbCritical, "Gestion Integral del Alumno": dtpDesde.SetFocus: Exit Sub
-    
     cmdMarcar.Enabled = True
     cmdCuotas.Enabled = True
     cmdDatos.Enabled = True
-    
     Dim fecha1 As Date
     Dim fecha2 As Date
-       
     fecha1 = Format(dtpDesde.Value, "mm/dd/yyyy")
     fecha2 = Format(dtpHasta.Value, "mm/dd/yyyy")
-    
 If DateDiff("m", Date, dtpDesde.Value) = 1 And DateDiff("m", Date, dtpHasta.Value) = 1 Then
     Dim total As Currency
     With rsCuotasXFecha
@@ -573,7 +568,6 @@ Else
         .Open "SELECT sum(m.deuda) FROM plandepago as p,marcas as m WHERE fechavto BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND nrocuota>=1 AND p.codalumno=m.codalumno AND cantidadcuotas=1", Cn, adOpenDynamic, adLockPessimistic
         lblDeudaTotal.Caption = Format(!expr1000, "currency")
     End With
-    
     With rsCuotasXFecha
         If .State = 1 Then .Close
         .Open "SELECT sum(deudatotal) FROM plandepago as p,marcas as m WHERE fechavto BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND nrocuota>=1 AND p.codalumno=m.codalumno AND cuotasdebidas=1 AND cantidadcuotas=1", Cn, adOpenDynamic, adLockPessimistic
@@ -583,7 +577,6 @@ Else
         If .State = 1 Then .Close
         .Open "SELECT p.codalumno as Alumno, p.nrocuota as N°, p.fechavto as Vencimiento, p.deudatotal as Deuda, p.tipoDePago as Estado, m.fechacompromiso as Compromiso, m.LPA FROM plandepago as p, marcas as m WHERE fechavto BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND deudatotal > 0 AND cantidadcuotas=1 AND p.codalumno=m.codalumno AND (p.tipoDePago IS NULL OR p.tipoDePago LIKE 'par') ORDER BY p.codalumno", Cn, adOpenDynamic, adLockPessimistic
     End With
-
     Set grilla.DataSource = rsCuotasXFecha
     lblTotalAlumnos.Caption = rsCuotasXFecha.RecordCount
 End If
@@ -592,7 +585,6 @@ End Sub
 Private Sub cmdCerrar_Click()
     Unload Me
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 3 Step 1
@@ -606,7 +598,6 @@ Sub formatoGrilla()
         grilla.Columns(N).Width = w
     Next
 End Sub
-
 Private Sub cmdCuotas_Click()
     CodAlumno = grilla.Columns(0).Text
     frmAnalisisDeCuotas.Show
@@ -614,10 +605,8 @@ Private Sub cmdCuotas_Click()
     Me.Enabled = False
     CuotasXFecha = True
 End Sub
-
 Private Sub cmdDatos_Click()
     frmVerificaciones.Label20.Caption = Me.Name
-    
     Verificaciones
     frmVerificaciones.Show
     CodAlumno = grilla.Columns(0).Text
@@ -632,7 +621,6 @@ Private Sub cmdDatos_Click()
         frmVerificaciones.txtCP.Text = !cp
         frmVerificaciones.dtcLocalidad.Text = !localidad
         frmVerificaciones.txtNacionalidad.Text = !nacionalidad
-        
         If Month(!fechanac) < Month(Date) Then
             frmVerificaciones.txtEdad.Text = DateDiff("yyyy", !fechanac, Date)
         ElseIf Day(!fechanac) <= Day(Date) And Month(!fechanac) = Month(Date) Then
@@ -642,8 +630,6 @@ Private Sub cmdDatos_Click()
         Else
             frmVerificaciones.txtEdad.Text = DateDiff("yyyy", !fechanac, Date) - 1
         End If
-
-        
         frmVerificaciones.dtpFechaNacimiento.Value = !fechanac
         frmVerificaciones.dtcCapacitacion.Text = !capac
         frmVerificaciones.dtcAsistente.Text = !Asistente
@@ -672,26 +658,20 @@ Private Sub cmdDatos_Click()
             frmVerificaciones.chkExamenes.Value = 1
         End If
     End With
-        
     If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 1 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "0000#")
     If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 2 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "000##")
     If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 3 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "00###")
     If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 4 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "0####")
-
     Me.Enabled = False
-
 End Sub
-
 Private Sub cmdExportar_Click()
     Call Exportar_Datagrid(grilla.ApproxCount)
 End Sub
-
 Private Sub Exportar_Datagrid(TotalFilas As Long)
     Me.MousePointer = vbHourglass
     Set obj_excel = CreateObject("Excel.Application")
     Set obj_Libro = obj_excel.workbooks.Open("T:\AlumnosDelMes.xls")
     Set obj_Hoja = obj_excel.ActiveSheet
-       
     Columna = 0
     For X = 0 To grilla.Columns.Count - 1
         If grilla.Columns(X).Visible Then
@@ -706,20 +686,17 @@ Private Sub Exportar_Datagrid(TotalFilas As Long)
     With obj_Hoja
         .Columns("A:Z").autofit
     End With
-    
     Me.MousePointer = vbDefault
     Set obj_Hoja = Nothing
     Set obj_Libro = Nothing
     Set obj_excel = Nothing
 End Sub
-
 Private Sub cmdMarcar_Click()
     CodAlumno = grilla.Columns(0).Text
     frmMarcar.Label1.Caption = Me.Name
     frmMarcar.Show
     Me.Enabled = False
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     CuotasXFecha = False
 End Sub

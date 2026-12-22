@@ -265,7 +265,6 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Option Compare Text
-
 Private Sub cmdImprimir_Click()
     Set dtrCuenta.DataSource = rsContabilidad
     dtrCuenta.Sections("Seccion4").Controls("lbldesde").Caption = frmConsultarCuentas.dtpDesde.Value
@@ -277,22 +276,18 @@ Private Sub cmdImprimir_Click()
     dtrCuenta.Caption = lblCuenta.Caption
     Me.Enabled = False
 End Sub
-
 Private Sub cmdSalir_Click()
     Unload Me
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     Dim fecha1 As Date
     Dim fecha2 As Date
-    
     fecha1 = Format(frmConsultarCuentas.dtpDesde.Value, "mm/dd/yyyy")
     fecha2 = Format(frmConsultarCuentas.dtpHasta.Value, "mm/dd/yyyy")
     ''' carga saldos del form anterior
     lblSaldoActual.Caption = FormatCurrency(frmConsultarCuentas.lblSaldoActual.Caption)
     lblSaldoAnterior.Caption = FormatCurrency(frmConsultarCuentas.lblSaldoAnterior.Caption)
-
     ''' consulta de detalles de la cuenta dentro de la fecha
         With rsContabilidad
             If .State = 1 Then .Close
@@ -323,7 +318,6 @@ Private Sub Form_Load()
         grilla.Columns(4).NumberFormat = "$ ######"
         grilla.Columns(5).NumberFormat = "$ ######"
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmConsultarCuentas.Enabled = True
     Set grilla.DataSource = Nothing

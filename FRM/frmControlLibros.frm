@@ -274,7 +274,6 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
 Private Sub cmdEliminar_Click()
     If txtManual.Text = "" Then
         MsgBox "Primero debe elegir un Manual", vbOKOnly + vbInformation, "Manuales"
@@ -292,26 +291,21 @@ Private Sub cmdEliminar_Click()
         End If
     End If
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     With rsManuales
         If .State = 1 Then .Close
         .Open "SELECT Manual, Stock, Precio FROM manuales ORDER BY manual", Cn, adOpenDynamic, adLockPessimistic
     End With
-
     Set grilla.DataSource = rsManuales
     formatoGrilla
 End Sub
-
 Private Sub cmdAgregar_Click()
     ''' controla que esten todos los datos
     If txtManual.Text = "" Then MsgBox "Ingrese nombre del manual", vbCritical, "Control de Manuales": txtManual.SetFocus: Exit Sub
     If txtStock.Text = "" Then MsgBox "Ingrese cantidad de manuales", vbCritical, "Control de Manuales": txtCantidad.SetFocus: Exit Sub
     If txtPrecio.Text = "" Then MsgBox "Ingrese precio del manual", vbCritical, "Control de Manuales": txtPrecio.SetFocus: Exit Sub
-    
     On Error GoTo LineaError
-    
     With rsManuales
         .Requery
         .Find "manual='" & txtManual.Text & "'"
@@ -335,16 +329,13 @@ Private Sub cmdAgregar_Click()
     txtManual.Text = ""
     txtStock.Text = ""
     txtPrecio.Text = ""
-
 LineaError: ErrCode Err
 End Sub
-
 Private Sub grilla_Click()
     txtManual.Text = grilla.Columns(0).Text
     txtStock.Text = grilla.Columns(1).Text
     txtPrecio.Text = grilla.Columns(2).Text
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 2
@@ -360,4 +351,3 @@ Sub formatoGrilla()
         grilla.Columns(N).Width = w
     Next
 End Sub
-

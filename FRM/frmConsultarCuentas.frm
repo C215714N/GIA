@@ -437,10 +437,7 @@ Attribute VB_Exposed = False
     Dim SaldoAnterior As Currency
     Dim SaldoDeudor As Currency
     Dim SaldoAcreedor As Currency
-    
     Option Compare Text
-
-
 Private Sub Form_Load()
     Centrar Me
     dtpDesde.Value = Date
@@ -453,7 +450,6 @@ Private Sub Form_Load()
         .CacheSize = 100
     End With
 End Sub
-
 Private Sub cmdBuscar_Click()
     ''error al colocar fechas en orden inverso
     If dtpHasta.Value < dtpDesde.Value Then
@@ -461,11 +457,9 @@ Private Sub cmdBuscar_Click()
         dtpDesde.SetFocus
         Exit Sub
     End If
-
     ''' cambio formato de fecha a las variables (formato EE.UU. que entiende Jet/Access)
     fecha1 = Format(dtpDesde.Value, "mm/dd/yyyy")
     fecha2 = Format(dtpHasta.Value, "mm/dd/yyyy")
-
     ''' consulta cuentas en las fechas y muestra en grilla
     If Clave = "cobranza" Then
         Adodc.RecordSource = _
@@ -483,57 +477,45 @@ Private Sub cmdBuscar_Click()
             "WHERE Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# " & _
             "GROUP BY Cuenta"
     End If
-
     Adodc.Refresh
     Set grilla.DataSource = Adodc
     grilla.Columns(0).Width = 3000
 End Sub
-
-
 Private Sub cmdDetalle_Click()
     Me.Enabled = False
     frmDetalle.lblCuenta.Caption = frmDetalle.lblCuenta.Caption & " " & grilla.Columns(0).Text
     frmDetalle.Show
 End Sub
-
 Private Sub cmdSalir_Click()
     Unload Me
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     Unload Me
     Set grilla.DataSource = Nothing
     Adodc.RecordSource = ""
 End Sub
-
 Private Sub grilla_Click()
-
     If Clave = "cobranza" Then cmdDetalle.Enabled = True: Exit Sub
-
     ''' asigna fecha como parametro de fecha anterior a:
     fecha1 = Format(dtpDesde.Value, "mm/dd/yyyy")
     ''' habilita boton detalle
     cmdDetalle.Enabled = True
-
     ''' asigna los saldos a las variables
     If grilla.Columns(1).Text = "" Then
         SaldoDeudor = 0
     Else
         SaldoDeudor = grilla.Columns(1).Text
     End If
-
     If grilla.Columns(2).Text = "" Then
         SaldoAcreedor = 0
     Else
         SaldoAcreedor = grilla.Columns(2).Text
     End If
-
     ''' busca el tipo de cuenta para saber si es deudora o acreedora
     With rsCuentas
         If .State = 1 Then .Close
         .Open "SELECT tipo FROM cuentas WHERE cuenta='" & grilla.Columns(0).Text & "'", Cn, adOpenForwardOnly, adLockReadOnly
     End With
-
     ''' calcula saldo anterior y saldo actual
     If Not rsCuentas.EOF Then
         If rsCuentas!tipo = "DEBE" Then
@@ -561,7 +543,5 @@ Private Sub grilla_Click()
     rsCuentas.Close
     rsContabilidad.Close
 End Sub
-
 Sub formatoGrilla()
 End Sub
-

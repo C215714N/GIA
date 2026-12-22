@@ -497,16 +497,13 @@ Private Sub cmdBajarAsiento_Click()
     End If
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdBajarCuenta_Click()
     If txtNroFactura.Text = "" Then MsgBox "Debe ingresar un numero de factura", vbOKOnly + vbInformation, "Contabilidad": txtNroFactura.SetFocus: Exit Sub
     If txtDetalle.Text = "" Then MsgBox "Debe ingresar un detalle", vbOKOnly + vbInformation, "Contabilidad": txtDetalle.SetFocus: Exit Sub
     If dtcCuenta.Text = "" Then MsgBox "Debe ingresar una cuenta", vbOKOnly + vbInformation, "Contabilidad": dtcCuenta.SetFocus: Exit Sub
     If txtHaber.Text = "" And txtDebe.Text = "" Then MsgBox "Debe ingresar un monto a la cuenta", vbOKOnly + vbInformation, "Contabilidad": txtDebe.SetFocus: Exit Sub
-
     Debe = Val(txtDebe.Text) + Debe
     Haber = Haber + Val(txtHaber.Text)
-    
     If Debe > 0 And Debe = Haber Then cmdBajarAsiento.Enabled = True
     On Error GoTo LineaError
     With rsContabilidadTemp
@@ -535,7 +532,6 @@ Private Sub cmdBajarCuenta_Click()
     Limpiar
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdCancelar_Click()
     With rsContabilidadTemp
         .Requery
@@ -549,7 +545,6 @@ Private Sub cmdCancelar_Click()
     End With
     Unload Me
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     Cuentas
@@ -567,14 +562,12 @@ Private Sub Form_Load()
     Haber = 0
     Debe = 0
 End Sub
-
 Sub formatoGrilla()
     grilla.Columns(0).Width = 0
     grilla.Columns(1).Width = 0
     grilla.Columns(2).Width = 0
     grilla.Columns(7).Width = 0
 End Sub
-
 Sub Limpiar()
     txtNroFactura.Locked = True
     dtcCuenta.Text = ""
@@ -582,7 +575,6 @@ Sub Limpiar()
     txtDebe.Text = ""
     txtHaber.Text = ""
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     With rsContabilidadTemp
         .Requery
@@ -596,7 +588,6 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     End With
     Unload Me
 End Sub
-
 Private Sub txtDebe_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub

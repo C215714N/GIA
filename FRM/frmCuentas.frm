@@ -375,7 +375,6 @@ Attribute VB_Exposed = False
 Private Sub cmbTipoCta_Change()
     cmdGrabar.SetFocus
 End Sub
-
 Private Sub cmdBuscar1_Click()
     On Error GoTo LineaError
     X = InputBox("Ingrese la Cuenta a Buscar", "Buscar Cuenta")
@@ -391,7 +390,6 @@ Private Sub cmdBuscar1_Click()
     End With
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdBuscar2_Click()
     On Error GoTo LineaError
     X = InputBox("Ingrese el Codigo de Cuenta a Buscar", "Buscar Cuenta")
@@ -407,24 +405,19 @@ Private Sub cmdBuscar2_Click()
     End With
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdCancelar_Click()
     HabilitarBotones True, False
     HabilitarCuadros True
     Limpiar
 End Sub
-
 Private Sub cmdCerrar_Click()
     Unload Me
 End Sub
-
 Private Sub cmdGrabar_Click()
     If txtNombreCuenta.Text = "" Then MsgBox "Debe ingresar un nombre de cuenta", vbOKOnly + vbInformation, "Cuentas": txtNombreCuenta.SetFocus: Exit Sub
     If txtDetalle.Text = "" Then MsgBox "Debe ingresar un detalle de cuenta", vbOKOnly + vbInformation, "Cuentas": txtDetalle.SetFocus: Exit Sub
     If cmbTipoCta.Text = "" Then MsgBox "Debe elegir un tipo de cuenta", vbCritical + vbOKOnly, "Cuentas": cmbTipoCta.SetFocus: Exit Sub
-    
     On Error GoTo LineaError
-    
     If Modi = False Then
         Control
         rsControl.MoveFirst
@@ -452,10 +445,8 @@ Private Sub cmdGrabar_Click()
     End If
     HabilitarBotones True, False
     HabilitarCuadros True
-
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdModificar_Click()
     If lblCodCuenta.Caption = "" Then
         MsgBox "Primero debe Buscar una Cuenta", vbOKOnly + vbInformation, "Cuentas"
@@ -466,7 +457,6 @@ Private Sub cmdModificar_Click()
         Modi = True
     End If
 End Sub
-
 Private Sub cmdNuevo_Click()
     HabilitarBotones False, True
     HabilitarCuadros False
@@ -474,7 +464,6 @@ Private Sub cmdNuevo_Click()
     txtNombreCuenta.SetFocus
     Modi = False
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     Cuentas
@@ -482,7 +471,6 @@ Private Sub Form_Load()
     HabilitarCuadros True
     Limpiar
 End Sub
-
 Sub HabilitarBotones(estado1 As Boolean, estado2 As Boolean)
     cmdNuevo.Enabled = estado1
     cmdBuscar1.Enabled = estado1
@@ -492,27 +480,22 @@ Sub HabilitarBotones(estado1 As Boolean, estado2 As Boolean)
     cmdGrabar.Enabled = estado2
     cmdCerrar.Enabled = estado1
 End Sub
-
 Sub HabilitarCuadros(estado1 As Boolean)
     txtNombreCuenta.Locked = estado1
     txtDetalle.Locked = estado1
     cmbTipoCta.Locked = estado1
 End Sub
-
 Sub Limpiar()
     lblCodCuenta.Caption = ""
     txtNombreCuenta.Text = ""
     txtDetalle.Text = ""
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     Unload Me
 End Sub
-
 Private Sub txtDetalle_KeyPress(keyAscii As Integer)
    Continue keyAscii
 End Sub
-
 Private Sub txtNombreCuenta_KeyPress(keyAscii As Integer)
    Continue keyAscii
 End Sub

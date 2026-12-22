@@ -90,7 +90,6 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Private Sub cmdAgregar_Click()
     If txtCuenta.text = "" Then MsgBox "Ingrese el nombre de la nueva cuenta", vbCritical, "Agregar Cuenta de Presupuesto": txtCuenta.SetFocus: Exit Sub
-    
     With rsCuentasPresupuesto
         If .State = 1 Then .Close
         .Open "SELECT cuenta FROM cuentaspresupuesto WHERE cuenta='" & txtCuenta.text & "'", Cn, adOpenDynamic, adLockPessimistic
@@ -105,11 +104,9 @@ Private Sub cmdAgregar_Click()
         End If
     End With
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmPP.Enabled = True
     With rsCuentasPresupuesto
@@ -117,10 +114,8 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
         .Open "SELECT cuenta FROM cuentaspresupuesto", Cn, adOpenDynamic, adLockPessimistic
         frmPP.dtlCuentas.ListField = "Cuenta"
         Set frmPP.dtlCuentas.RowSource = rsCuentasPresupuesto
-
     End With
 End Sub
-
 Private Sub txtCuenta_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub

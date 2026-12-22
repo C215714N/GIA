@@ -506,7 +506,6 @@ Private Sub Form_Load()
     txtPrecio.Text = Format(rsControl!derechoExamen, "currency")
     dtpFecha.Value = Date
 End Sub
-
 Private Sub txtCodigo_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then
         If txtCodigo.Text = "" Then MsgBox "Ingrese el codigo del alumno", vbOKOnly, "GIA - Examenes": txtCodigo.SetFocus: Exit Sub
@@ -524,7 +523,6 @@ Private Sub txtCodigo_KeyPress(keyAscii As Integer)
                 If .State = 1 Then .Close
                 .Open "SELECT Fecha, Modulo FROM derechoexamen WHERE codalumno=" & Int(txtCodigo.Text) & " ORDER BY fecha", Cn, adOpenDynamic, adLockPessimistic
             End With
-            
             Set grilla.DataSource = rsDerechosExamenes
             formatoGrilla
             CargarModulos
@@ -533,14 +531,12 @@ Private Sub txtCodigo_KeyPress(keyAscii As Integer)
             dtpFecha.Enabled = True
             cmdAgregar.Enabled = True
             cmbModulo.SetFocus
-            
             If rsDerechosExamenes.RecordCount >= 1 Then
                 cmdExamenes.Enabled = True
             Else: cmdExamenes.Enabled = False
             End If
         End If
 End Sub
-
 Private Sub cmdAgregar_Click()
     On Error GoTo LineaError
     If cmbModulo.Text = "" Then MsgBox "Elija el modulo", vbOKOnly + vbCritical, "GIA - Examenes": cmbModulo.SetFocus: Exit Sub
@@ -582,7 +578,6 @@ Private Sub cmdAgregar_Click()
         .Requery
         .AddNew
         !fecha = Date
-        
         If cmbPago.Text = "Efectivo" Then
             !Cuenta = "CAJA ADMINISTRACION"
         ElseIf cmbPago.Text = "Descuento" Then
@@ -601,11 +596,9 @@ Private Sub cmdAgregar_Click()
     End With
 LineaError: ErrCode Err
 End Sub
-
 Private Sub txtRecibo_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
-
 Private Sub cmbModulo_KeyPress(keyAscii As Integer)
     With txtPrecio
         If cmbModulo.Text = "Final" Then
@@ -618,16 +611,13 @@ Private Sub cmbModulo_KeyPress(keyAscii As Integer)
     End With
     continue keyAscii
 End Sub
-
 Private Sub cmbPago_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
-
 Private Sub cmdexamenes_Click()
     frmExamenes.Show
     frmExamenes.txtCodigo.Text = txtCodigo.Text
 End Sub
-
 Private Sub CargarModulos()
     If txtCurso.Text = "Operador de Pc" Then
         With cmbModulo
@@ -638,7 +628,6 @@ Private Sub CargarModulos()
             .AddItem ("Access")
             .AddItem ("Power Point")
         End With
-        
     ElseIf txtCurso.Text = "Diseño Gráfico" Then
         With cmbModulo
             .Clear
@@ -647,7 +636,6 @@ Private Sub CargarModulos()
             .AddItem ("Photoshop")
             .AddItem ("Illustrator")
         End With
-        
     ElseIf txtCurso.Text = "Diseño Web" Or txtCurso.Text = "HTML" Or txtCurso.Text = "Diseño Web con HTML" Then
         With cmbModulo
             .AddItem ("HTML")
@@ -676,7 +664,6 @@ Private Sub CargarModulos()
             .AddItem ("Git")
             .AddItem ("GitHub")
         End With
-    
     ElseIf txtCurso.Text = "Programación + Access" Then
         With cmbModulo
             .Clear
@@ -684,14 +671,12 @@ Private Sub CargarModulos()
             .AddItem ("Modulo I")
             .AddItem ("Modulo II")
         End With
-        
     ElseIf txtCurso.Text = "Programación" Then
         With cmbModulo
             .Clear
             .AddItem ("Modulo I")
             .AddItem ("Modulo II")
         End With
-        
     ElseIf txtCurso.Text = "Telefonía Celular" Or txtCurso.Text = "Tecnico en Reparacion de Lavarropas y Secarropas" Then
         With cmbModulo
             .Clear
@@ -699,7 +684,6 @@ Private Sub CargarModulos()
             .AddItem ("Modulo II")
             .AddItem ("Final")
         End With
-        
     ElseIf txtCurso.Text = "Técnico en aire acondicionado" Or txtCurso.Text = "Electricidad domiciliaria" Then
         With cmbModulo
             .Clear
@@ -708,7 +692,6 @@ Private Sub CargarModulos()
             .AddItem ("Modulo III")
             .AddItem ("Final")
         End With
-    
     ElseIf txtCurso.Text = "Soporte Tecnico" Then
         With cmbModulo
             .Clear
@@ -719,7 +702,6 @@ Private Sub CargarModulos()
             .AddItem ("Modulo V")
             .AddItem ("Final")
         End With
-        
     ElseIf txtCurso.Text = "Cuidador Domiciliario" Or txtCurso.Text = "Asistente en Enfermeria" Or txtCurso.Text = "Asistente Terapeutico" Or txtCurso.Text = "Auxiliar de Farmacia" Or txtCurso.Text = "Emergencias Médicas" Or txtCurso.Text = "Emergencias Médicas Sanitarias" Or txtCurso.Text = "Emergencias Medicas Sanitarias" Or txtCurso.Text = "Extracc. Adm. Y Asist. Tec. Laborat." Then
         With cmbModulo
             .Clear
@@ -728,7 +710,6 @@ Private Sub CargarModulos()
             .AddItem ("Parcial III")
             .AddItem ("Final")
         End With
-    
     ElseIf txtCurso.Text = "Mandatario Automotor" Then
         With cmbModulo
             .Clear
@@ -753,7 +734,6 @@ Private Sub CargarModulos()
         End With
     End If
 End Sub
-
 Sub formatoGrilla()
     For N = 0 To 1
         grilla.Columns(N).Width = 1150 + (N * 800)
