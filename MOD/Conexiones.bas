@@ -16,35 +16,35 @@ End Sub
 Sub Control()
     With rsControl
         If .State = 1 Then .Close
-        .Open "SELECT * FROM Control", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM Control", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub Suscripciones()
     With rsSuscripciones
         If .State = 1 Then .Close
-        .Open "SELECT * FROM Suscripciones", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM Suscripciones", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub Verificaciones()
     With rsVerificaciones
         If .State = 1 Then .Close
-        .Open "SELECT * FROM Verificaciones", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM Verificaciones", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub Capacitaciones()
     With rsCapacitaciones
         If .State = 1 Then .Close
-        .Open "SELECT capacitacion FROM Capacitacion ORDER BY capacitacion", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT capacitacion FROM Capacitacion ORDER BY capacitacion", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Public Sub Equipos()
     With rsEquipos
         If .State = 1 Then .Close
-        .Open "SELECT * FROM equipos", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM equipos", Cn, adOpenStatic, adLockReadOnly
         .MoveFirst
     End With
 End Sub
@@ -52,70 +52,70 @@ End Sub
 Sub Personal()
     With rsPersonal
         If .State = 1 Then .Close
-        .Open "SELECT * FROM Personal", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM Personal", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub Asistente()
     With rsPersonal
         If .State = 1 Then .Close
-        .Open "SELECT NyA as [Personal], Cargo FROM Personal WHERE Cargo='Asistente' ORDER BY nya", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT NyA as [Personal], Cargo FROM Personal WHERE Cargo='Asistente' ORDER BY nya", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub Cargos()
     With rsCargos
         If .State = 1 Then .Close
-        .Open "SELECT * FROM Cargos", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM Cargos", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub PlanDePago()
     With rsPlanDePago
         If .State = 1 Then .Close
-        .Open "SELECT * FROM PlanDePago", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM PlanDePago", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub Cuentas()
     With rsCuentas
         If .State = 1 Then .Close
-        .Open "SELECT * FROM cuentas ORDER BY cuenta", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM cuentas ORDER BY cuenta", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub Contabilidad()
     With rsContabilidad
         If .State = 1 Then .Close
-        .Open "SELECT * FROM contabilidad", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM contabilidad", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub ContabilidadTemp()
     With rsContabilidadTemp
         If .State = 1 Then .Close
-        .Open "SELECT * FROM ContabilidadTemp", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM ContabilidadTemp", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub AnalisisDeCuota()
     With rsAnalisisDeCuenta
         If .State = 1 Then .Close
-        .Open "SELECT nrocuota as [N°],fechavto as [Vencimiento],tipodepago as [Pago],deuda as [Deuda],observaciones,codalumno as [Codigo],nya as [Alumno] FROM PlanDePago WHERE codalumno=" & CodAlumno & " ORDER BY nrocuota", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT nrocuota as [N°],fechavto as [Vencimiento],tipodepago as [Pago],deuda as [Deuda],observaciones,codalumno as [Codigo],nya as [Alumno] FROM PlanDePago WHERE codalumno=" & CodAlumno & " ORDER BY nrocuota", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
 Sub Historico()
     With rsHistorico
         If .State = 1 Then .Close
-        .Open "SELECT Nrocuota as [N°],nrofactura as [Recibo],fecha AS [Fecha],debe as [Monto] FROM contabilidad WHERE codalumno=" & CodAlumno & " ORDER BY Nrocuota, fecha", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT Nrocuota as [N°],nrofactura as [Recibo],fecha AS [Fecha],debe as [Monto] FROM contabilidad WHERE codalumno=" & CodAlumno & " ORDER BY Nrocuota, fecha", Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 
-Sub Marcar()
+Sub Marcar(ByVal pCodAlumno As Long)
     With rsMarcar
         If .State = 1 Then .Close
-        .Open "SELECT * FROM marcas ORDER BY codalumno", Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM marcas WHERE codalumno=" & pCodAlumno & " ORDER BY codalumno", Cn, adOpenStatic, adLockReadOnly
         .MoveFirst
     End With
 End Sub
@@ -123,7 +123,7 @@ End Sub
 Sub Cobranza()
     With rsCobranza
         If .State = 1 Then .Close
-        .Open "SELECT * FROM PlanDePago WHERE codalumno=" & CodAlumno, Cn, adOpenDynamic, adLockPessimistic
+        .Open "SELECT * FROM PlanDePago WHERE codalumno=" & CodAlumno, Cn, adOpenStatic, adLockReadOnly
     End With
 End Sub
 Public Sub Localidades()
@@ -164,13 +164,27 @@ Public Sub CrearIndices()
     Dim sql As String
     On Error Resume Next ' se ignora "ya existe" si se vuelve a ejecutar
     With Cn
+        ' Contabilidad - consultas de saldos y detalle
         sql = "CREATE INDEX IX_Contabilidad_Cuenta_Fecha ON Contabilidad (Cuenta, Fecha);": .Execute sql
         sql = "CREATE INDEX IX_Contabilidad_Fecha        ON Contabilidad (Fecha);":          .Execute sql
         sql = "CREATE INDEX IX_Contabilidad_Cuenta       ON Contabilidad (Cuenta);":         .Execute sql
+        sql = "CREATE INDEX IX_Contabilidad_CodAlumno    ON Contabilidad (CodAlumno);":      .Execute sql
+        ' Cuentas
         sql = "CREATE INDEX IX_Cuentas_Cuenta            ON Cuentas (Cuenta);":              .Execute sql
+        ' Verificaciones - busqueda de alumnos por codigo, dni y nombre
+        sql = "CREATE INDEX IX_Verificaciones_CodAlumno  ON Verificaciones (CodAlumno);":    .Execute sql
+        sql = "CREATE INDEX IX_Verificaciones_DNI        ON Verificaciones (DNI);":          .Execute sql
+        sql = "CREATE INDEX IX_Verificaciones_NyA        ON Verificaciones (NyA);":          .Execute sql
+        ' Suscripciones - busqueda de alumnos por dni y nombre
+        sql = "CREATE INDEX IX_Suscripciones_DNI         ON Suscripciones (DNI);":           .Execute sql
+        sql = "CREATE INDEX IX_Suscripciones_NyA         ON Suscripciones (NyA);":           .Execute sql
+        ' PlanDePago - cuotas por alumno
+        sql = "CREATE INDEX IX_PlanDePago_CodAlumno      ON PlanDePago (CodAlumno);":        .Execute sql
+        ' Marcas - gestion por alumno
+        sql = "CREATE INDEX IX_Marcas_CodAlumno          ON Marcas (CodAlumno);":            .Execute sql
     End With
     On Error GoTo 0
-    MsgBox "Indices creados/verificados en Contabilidad y Cuentas.", vbInformation, "Optimizacion de consultas"
+    MsgBox "Indices creados/verificados en Contabilidad, Cuentas, Verificaciones, Suscripciones, PlanDePago y Marcas.", vbInformation, "Optimizacion de consultas"
 End Sub
 
 Sub continue(keyAscii As Integer)
