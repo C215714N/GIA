@@ -246,9 +246,9 @@ Private Sub Form_Load()
     Adodc.CursorType = adOpenStatic
     Adodc.LockType = adLockReadOnly
     Adodc.CacheSize = 100
-    Adodc.RecordSource = ""
+    Adodc.RecordSource = "SELECT TOP 0 codalumno as [Codigo], Nya as [Alumno], tipoDoc as [Tipo], DNI as [Nro], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, FechaSus, FechaVerif, Observaciones, Manuales, DchoExamen, Estado FROM verificaciones WHERE 1=0"
     Adodc.Refresh
-    Set grilla.DataSource = Nothing
+    Set grilla.DataSource = Adodc
     formatoGrilla
 End Sub
 Private Sub cmdAceptar_Click()
@@ -368,9 +368,9 @@ End Sub
 Private Sub txtBuscar_Change()
     If txtBuscar.Text = "" Then
         cmdAceptar.Enabled = False
-        Adodc.RecordSource = ""
-        Adodc.Refresh
-        Set grilla.DataSource = Nothing
+        Adodc.RecordSource = "SELECT TOP 0 codalumno as [Codigo], Nya as [Alumno], tipoDoc as [Tipo], DNI as [Nro], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, FechaSus, FechaVerif, Observaciones, Manuales, DchoExamen, Estado FROM verificaciones WHERE 1=0"
+    Adodc.Refresh
+    Set grilla.DataSource = Adodc
     Else
         cmdAceptar.Enabled = True
         If Len(Trim(txtBuscar.Text)) >= 2 Then
@@ -384,9 +384,9 @@ Sub BuscarAlumno()
     Dim txt As String
     txt = UCase(Trim(txtBuscar.Text))
     If Len(txt) < 2 Then
-        Adodc.RecordSource = ""
-        Adodc.Refresh
-        Set grilla.DataSource = Nothing
+        Adodc.RecordSource = "SELECT TOP 0 codalumno as [Codigo], Nya as [Alumno], tipoDoc as [Tipo], DNI as [Nro], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, FechaSus, FechaVerif, Observaciones, Manuales, DchoExamen, Estado FROM verificaciones WHERE 1=0"
+    Adodc.Refresh
+    Set grilla.DataSource = Adodc
         cmdAceptar.Enabled = False
         Exit Sub
     End If
