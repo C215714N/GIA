@@ -4,7 +4,7 @@ Begin VB.Form frmControl
    BackColor       =   &H00662200&
    BorderStyle     =   1  'Fixed Single
    Caption         =   "Control"
-   ClientHeight    =   2790
+   ClientHeight    =   3200
    ClientLeft      =   5160
    ClientTop       =   3645
    ClientWidth     =   6885
@@ -567,6 +567,62 @@ Begin VB.Form frmControl
       EndProperty
    End
 End
+    Begin isButtonTest.isButton cmdIndices 
+
+       Height          =   420
+
+       Left            =   5400
+
+       TabIndex        =   22
+
+       Top             =   2640
+
+       Width           =   1335
+
+       _ExtentX        =   2355
+
+       _ExtentY        =   741
+
+       Style           =   8
+
+       Caption         =   "     Crear Indices"
+
+       IconSize        =   18
+
+       IconAlign       =   1
+
+       CaptionAlign    =   1
+
+       iNonThemeStyle  =   0
+
+       Tooltiptitle    =   ""
+
+       ToolTipIcon     =   0
+
+       ToolTipType     =   0
+
+       ttForeColor     =   0
+
+       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+
+          Name            =   "Century Gothic"
+
+          Size            =   9.75
+
+          Charset         =   0
+
+          Weight          =   400
+
+          Underline       =   0   'False
+
+          Italic          =   0   'False
+
+          Strikethrough   =   0   'False
+
+       EndProperty
+
+    End
+
 Attribute VB_Name = "frmControl"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
@@ -705,3 +761,8 @@ Sub HabilitarCuadros(estado1 As Boolean)
     txtDerechoExamen.Locked = estado1
     txtExamenFinal.Locked = estado1
 End Sub
+
+Private Sub cmdIndices_Click()
+    On Error Resume Next
+    CrearIndices
+End Sub
