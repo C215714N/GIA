@@ -222,12 +222,11 @@ Begin VB.Form frmBuscarCobranza
       Width           =   3975
    End
 End
-
-Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
-    Set grilla.DataSource = Nothing
-    Adodc.RecordSource = ""
-End Sub
-
+
+Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
+    Set grilla.DataSource = Nothing
+    Adodc.RecordSource = ""
+End Sub
 Attribute VB_Name = "frmBuscarCobranza"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
@@ -274,41 +273,41 @@ Private Sub txtBuscar_Change()
     BuscarAlumno
 End Sub
 
-Sub BuscarAlumno()
-    Dim txt As String
-    txt = UCase(Trim(txtBuscar.Text))
-    If Len(txt) < 2 Then
-        Set grilla.DataSource = Nothing
-        cmdAceptar.Enabled = False
-        Exit Sub
-    End If
-    busca = txt & "%"
-    Adodc.RecordSource = _
-        "SELECT TOP 200 [codalumno] AS [Cod], [nya] AS [Alumno], [tipodoc] AS [Tipo], " & _
-        "[DNI] AS [Nro], [capac] AS [Capacitacion] FROM verificaciones " & _
-        "WHERE [codalumno] LIKE '" & busca & "' OR [dni] LIKE '" & busca & "' " & _
-        "OR [nya] LIKE '" & busca & "' ORDER BY [codalumno] DESC, [nya], [dni]"
-    Adodc.Refresh
-    Set grilla.DataSource = Adodc
-    cmdAceptar.Enabled = (Adodc.Recordset.RecordCount > 0)
-    formatoGrilla
-End Sub
-
-Sub formatoGrilla()
-'Establece las Dimensiones de las Columnas
-    Dim w As Integer
-    Dim maxCol As Integer
-    maxCol = grilla.Columns.Count - 1
-    For N = 0 To maxCol Step 1
-    If N = 1 Or N = 4 Then
-        w = 3400
-    Else:
-        w = 700 - N * (-5.5 ^ N)
-        grilla.Columns(N).Alignment = dbgCenter
+Sub BuscarAlumno()
+    Dim txt As String
+    txt = UCase(Trim(txtBuscar.Text))
+    If Len(txt) < 2 Then
+        Set grilla.DataSource = Nothing
+        cmdAceptar.Enabled = False
+        Exit Sub
     End If
-    grilla.Columns(N).Width = w
-    Next
+    busca = txt & "%"
+    Adodc.RecordSource = _
+        "SELECT TOP 200 [codalumno] AS [Cod], [nya] AS [Alumno], [tipodoc] AS [Tipo], " & _
+        "[DNI] AS [Nro], [capac] AS [Capacitacion] FROM verificaciones " & _
+        "WHERE [codalumno] LIKE '" & busca & "' OR [dni] LIKE '" & busca & "' " & _
+        "OR [nya] LIKE '" & busca & "' ORDER BY [codalumno] DESC, [nya], [dni]"
+    Adodc.Refresh
+    Set grilla.DataSource = Adodc
+    cmdAceptar.Enabled = (Adodc.Recordset.RecordCount > 0)
+    formatoGrilla
 End Sub
+
+Sub formatoGrilla()
+'Establece las Dimensiones de las Columnas
+    Dim w As Integer
+    Dim maxCol As Integer
+    maxCol = grilla.Columns.Count - 1
+    For N = 0 To maxCol Step 1
+    If N = 1 Or N = 4 Then
+        w = 3400
+    Else:
+        w = 700 - N * (-5.5 ^ N)
+        grilla.Columns(N).Alignment = dbgCenter
+    End If
+    grilla.Columns(N).Width = w
+    Next
+End Sub
 
 
 Private Sub txtBuscar_KeyPress(keyAscii As Integer)
