@@ -246,7 +246,7 @@ Private Sub Form_Load()
     Adodc.CursorType = adOpenStatic
     Adodc.LockType = adLockReadOnly
     Adodc.CacheSize = 100
-    Adodc.RecordSource = "SELECT TOP 0 codalumno as [Codigo], Nya as [Alumno], tipoDoc as [Tipo], DNI as [Nro], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, FechaSus, FechaVerif, Observaciones, Manuales, DchoExamen, Estado FROM verificaciones WHERE 1=0"
+    Adodc.RecordSource = "SELECT TOP 0 [codalumno] as [[Codigo]], [Nya] as [[Alumno]], [tipoDoc] as [[Tipo]], [DNI] as [[Nro]], [Direccion], [CP], [Localidad], [Nacionalidad], [Edad], [FechaNac], [capac] as [[Capacitacion]], [Asistente], Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, [TotalCurso], [Cuotas], [GastoAdm], [FechaSus], [FechaVerif], [Observaciones], [Manuales], [DchoExamen], [Estado] FROM verificaciones WHERE 1=0"
     Adodc.Refresh
     Set grilla.DataSource = Adodc
     formatoGrilla
@@ -368,7 +368,7 @@ End Sub
 Private Sub txtBuscar_Change()
     If txtBuscar.Text = "" Then
         cmdAceptar.Enabled = False
-        Adodc.RecordSource = "SELECT TOP 0 codalumno as [Codigo], Nya as [Alumno], tipoDoc as [Tipo], DNI as [Nro], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, FechaSus, FechaVerif, Observaciones, Manuales, DchoExamen, Estado FROM verificaciones WHERE 1=0"
+        Adodc.RecordSource = "SELECT TOP 0 [codalumno] as [[Codigo]], [Nya] as [[Alumno]], [tipoDoc] as [[Tipo]], [DNI] as [[Nro]], [Direccion], [CP], [Localidad], [Nacionalidad], [Edad], [FechaNac], [capac] as [[Capacitacion]], [Asistente], Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, [TotalCurso], [Cuotas], [GastoAdm], [FechaSus], [FechaVerif], [Observaciones], [Manuales], [DchoExamen], [Estado] FROM verificaciones WHERE 1=0"
     Adodc.Refresh
     Set grilla.DataSource = Adodc
     Else
@@ -384,14 +384,14 @@ Sub BuscarAlumno()
     Dim txt As String
     txt = UCase(Trim(txtBuscar.Text))
     If Len(txt) < 2 Then
-        Adodc.RecordSource = "SELECT TOP 0 codalumno as [Codigo], Nya as [Alumno], tipoDoc as [Tipo], DNI as [Nro], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, FechaSus, FechaVerif, Observaciones, Manuales, DchoExamen, Estado FROM verificaciones WHERE 1=0"
+        Adodc.RecordSource = "SELECT TOP 0 [codalumno] as [[Codigo]], [Nya] as [[Alumno]], [tipoDoc] as [[Tipo]], [DNI] as [[Nro]], [Direccion], [CP], [Localidad], [Nacionalidad], [Edad], [FechaNac], [capac] as [[Capacitacion]], [Asistente], Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, [TotalCurso], [Cuotas], [GastoAdm], [FechaSus], [FechaVerif], [Observaciones], [Manuales], [DchoExamen], [Estado] FROM verificaciones WHERE 1=0"
     Adodc.Refresh
     Set grilla.DataSource = Adodc
         cmdAceptar.Enabled = False
         Exit Sub
     End If
     busca = txt & "%"
-    Adodc.RecordSource = "SELECT TOP 200 codalumno as [Codigo], Nya as [Alumno], tipoDoc as [Tipo], DNI as [Nro], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, FechaSus, FechaVerif, Observaciones, Manuales, DchoExamen, Estado FROM verificaciones WHERE [codalumno] LIKE '" & busca & "' OR dni LIKE '" & busca & "' OR NyA LIKE '" & busca & "' ORDER BY codalumno, NyA, DNI"
+    Adodc.RecordSource = "SELECT TOP 200 [codalumno] as [[Codigo]], [Nya] as [[Alumno]], [tipoDoc] as [[Tipo]], [DNI] as [[Nro]], [Direccion], [CP], [Localidad], [Nacionalidad], [Edad], [FechaNac], [capac] as [[Capacitacion]], [Asistente], Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, [TotalCurso], [Cuotas], [GastoAdm], [FechaSus], [FechaVerif], [Observaciones], [Manuales], [DchoExamen], [Estado] FROM verificaciones WHERE [codalumno] LIKE '" & busca & "' OR dni LIKE '" & busca & "' OR NyA LIKE '" & busca & "' ORDER BY codalumno, NyA, DNI"
     Adodc.Refresh
     Set grilla.DataSource = Adodc
     cmdAceptar.Enabled = (Adodc.Recordset.RecordCount > 0)
