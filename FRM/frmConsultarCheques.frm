@@ -451,11 +451,9 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
 Private Sub cmdBuscar_Click()
     Busqueda
 End Sub
-
 Private Sub cmddepositar_Click()
     If MsgBox("¿Esta Seguro que se ha depositado este cheque?", vbQuestion + vbYesNo, "Cheques") = vbYes Then
         grilla.Col = 2
@@ -468,7 +466,6 @@ Private Sub cmddepositar_Click()
         Busqueda
     End If
 End Sub
-
 Private Sub cmdEliminar_Click()
     grilla.Col = 2
     If MsgBox("¿Esta seguro que desea eliminar el cheque N° " & grilla.Text & "?", vbQuestion + vbYesNo, "Consultar Cheques") = vbYes Then
@@ -480,25 +477,20 @@ Private Sub cmdEliminar_Click()
             .Delete
             .Close
         End With
-        
         Busqueda
         cmdEliminar.Enabled = False
     End If
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     dtpDesde.Value = Date
     dtpHasta.Value = Date
 End Sub
-
 Private Sub grilla_Click()
     cmdEliminar.Enabled = True
     cmdDepositar.Enabled = True
 End Sub
-
 Private Sub optBuscar_Click(Index As Integer)
-    
     Select Case Index
         Case 0
             dtpDesde.Enabled = True
@@ -514,86 +506,65 @@ Private Sub optBuscar_Click(Index As Integer)
             cmbFirma.Enabled = True
     End Select
 End Sub
-
 Private Sub Busqueda()
     '''declara variables para consultar las fechas
     Dim fecha1 As Date
     Dim fecha2 As Date
-    
     ''asigna las fechas de busqueda a las variables con formato para sql
     fecha1 = Format(dtpDesde.Value, "mm/dd/yyyy")
     fecha2 = Format(dtpHasta.Value, "mm/dd/yyyy")
-    
     If optBuscar(0).Value = True Then
         If dtpHasta.Value < dtpDesde.Value Then MsgBox "Fechas invalidas", vbCritical, "Consultar Cheques": dtpDesde.SetFocus: Exit Sub
-        
     '''Consulta por FECHA
         With rsCheques
             If .State = 1 Then .Close
-            
             .Open "SELECT COUNT(*) FROM cheques WHERE fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "#", Cn, adOpenDynamic, adLockPessimistic
             lblCantidad.Caption = !expr1000
             .Close
-            
             .Open "SELECT sum(monto) FROM cheques WHERE fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "#", Cn, adOpenDynamic, adLockPessimistic
             lblTotal.Caption = Format(!expr1000, "currency")
             .Close
-            
             .Open "SELECT sum(monto) FROM cheques WHERE fecha BETWEEN#" & fecha1 & "# AND #" & fecha2 & "# AND estado<>'DEPOSITADO'", Cn, adOpenDynamic, adLockPessimistic
             lblTotalADepositar.Caption = Format(!expr1000, "currency")
             .Close
-            
             .Open "SELECT Fecha,destinatario as Beneficiario, NumeroCheque,Monto as Importe,Firma,Estado FROM cheques WHERE fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# ORDER BY fecha", Cn, adOpenDynamic, adLockPessimistic
         End With
-        
     ElseIf optBuscar(1).Value = True Then
         If cmbFirma.Text = "" Then MsgBox "Seleccione la firma a consultar", vbCritical, "Consultar Cheques": cmbFirma.SetFocus: Exit Sub
-    
     '''Consulta por FIRMA
         With rsCheques
             If .State = 1 Then .Close
             .Open "SELECT COUNT(*) FROM cheques WHERE firma='" & cmbFirma.Text & "'", Cn, adOpenDynamic, adLockPessimistic
             lblCantidad.Caption = !expr1000
             .Close
-            
             .Open "SELECT sum(monto) FROM cheques WHERE firma='" & cmbFirma.Text & "'", Cn, adOpenDynamic, adLockPessimistic
             lblTotal.Caption = Format(!expr1000, "currency")
             .Close
-            
             .Open "SELECT sum(monto) FROM cheques WHERE firma='" & cmbFirma.Text & "' AND estado<>'DEPOSITADO'", Cn, adOpenDynamic, adLockPessimistic
             lblTotalADepositar.Caption = Format(!expr1000, "currency")
             .Close
-            
             .Open "SELECT Fecha,destinatario as Beneficiario, NumeroCheque,Monto as Importe,Firma,Estado FROM cheques WHERE firma='" & cmbFirma.Text & "' ORDER BY fecha", Cn, adOpenDynamic, adLockPessimistic
-        
         End With
-    
     ElseIf optBuscar(2).Value = True Then
         If dtpHasta.Value < dtpDesde.Value Then MsgBox "Fechas invalidas", vbCritical, "Consultar Cheques": dtpDesde.SetFocus: Exit Sub
         If cmbFirma.Text = "" Then MsgBox "Seleccione la firma a consultar", vbCritical, "Consultar Cheques": cmbFirma.SetFocus: Exit Sub
-    
     '''Consulta por FECHA & por FIRMA
         With rsCheques
             If .State = 1 Then .Close
             .Open "SELECT COUNT(*) FROM cheques WHERE fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND firma='" & cmbFirma.Text & "'", Cn, adOpenDynamic, adLockPessimistic
             lblCantidad.Caption = !expr1000
             .Close
-            
             .Open "SELECT sum(monto) FROM cheques WHERE fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND firma='" & cmbFirma.Text & "'", Cn, adOpenDynamic, adLockPessimistic
             lblTotal.Caption = Format(!expr1000, "currency")
             .Close
-            
             .Open "SELECT sum(monto) FROM cheques WHERE fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND firma='" & cmbFirma.Text & "' AND estado<>'DEPOSITADO'", Cn, adOpenDynamic, adLockPessimistic
             lblTotalADepositar.Caption = Format(!expr1000, "currency")
             .Close
-            
             .Open "SELECT Fecha,destinatario as Beneficiario, NumeroCheque,Monto as Importe,Firma,Estado FROM cheques WHERE fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND firma='" & cmbFirma.Text & "' ORDER BY fecha", Cn, adOpenDynamic, adLockPessimistic
         End With
-
     Else
         MsgBox "Elija parametros de busqueda", vbCritical, "Consultar cheques"
     End If
-    
     grilla.Clear
     If rsCheques.BOF Or rsCheques.EOF Then Exit Sub
         grilla.Rows = Int(lblCantidad.Caption) + 2
@@ -612,7 +583,6 @@ Private Sub Busqueda()
         grilla.Text = "Estado"
         grilla.Col = 0
         grilla.Row = grilla.Row + 1
-    
     rsCheques.MoveFirst
     Do Until rsCheques.EOF
         grilla.Text = rsCheques!fecha
@@ -639,7 +609,6 @@ Private Sub Busqueda()
     Loop
     formatoGrilla
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 5 Step 1

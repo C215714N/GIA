@@ -340,7 +340,6 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Dim aceptar As Boolean
-
 Private Sub Form_Load()
     Centrar Me
         lblTotalCurso.Caption = Format(0, "currency")
@@ -348,14 +347,12 @@ Private Sub Form_Load()
         lblTotalComisiones.Caption = Format(0, "currency")
     aceptar = False
 End Sub
-
 Private Sub cmdAceptar_Click()
     On Error GoTo LineaError
     If txtCoordinador.Text = "" Then MsgBox "ingrese el valor de la comision del Coordinador", vbCritical, "Comision de Primera Cuota": txtCoordinador.SetFocus: Exit Sub
     If txtPorcentajeAsesor.Text = "" Then MsgBox "Ingrese el porcentaje de comision del Asesor", vbCritical, "Comision de Primera Cuota": txtPorcentajeAsesor.SetFocus: Exit Sub
     If txtPagoParcial.Text = "" Then MsgBox "Ingrese el pago parcial de la primera cuota", vbCritical, "Comision de Primera Cuota": txtPagoParcial.SetFocus: Exit Sub
     If txtNroFactura.Text = "" Then MsgBox "Ingrese el numero de factura", vbCritical, "Comision de Primera Cuota": txtNroFactura.SetFocus: Exit Sub
-
     With rsContabilidad
         If .State = 1 Then .Close
         .Open "SELECT * FROM contabilidad", Cn, adOpenDynamic, adLockPessimistic
@@ -427,7 +424,6 @@ Private Sub cmdAceptar_Click()
             !NroCuota = Null
             .Update
     End With
-    
     With rsPlanDePago
         If .State = 1 Then .Close
         .Open "SELECT * FROM plandepago WHERE codalumno=" & Int(frmPlanDePagos.lblCodAlumno.Caption), Cn, adOpenDynamic, adLockPessimistic
@@ -460,7 +456,6 @@ Private Sub lblComisionAsesor_KeyPress(keyAscii As Integer)
         SendKeys "{TAB}"
     End If
 End Sub
-
 Private Sub txtCoordinador_keypress(keyAscii As Integer)
     If keyAscii = 13 Then
         FormatoNumeros

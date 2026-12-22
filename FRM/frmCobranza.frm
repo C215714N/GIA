@@ -525,23 +525,19 @@ Attribute VB_Exposed = False
 Private Sub cmdCerrar_Click()
     Unload Me
 End Sub
-
 Private Sub cmdDExamen_Click()
     frmDerechosExamenes.Show
     frmDerechosExamenes.txtCodigo.Text = Int(lblCodAlumno.Caption)
 End Sub
-
 Private Sub cmdManuales_Click()
     frmVentaManuales.Show
     frmVentaManuales.txtCodigo.Text = Int(lblCodAlumno.Caption)
 End Sub
-
 Private Sub cmdPagar_Click()
     frmPagoDeCuota.Show
     CodAlumno = Int(lblCodAlumno.Caption)
     Me.Enabled = False
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     PlanDePago
@@ -553,11 +549,9 @@ Private Sub Form_Load()
     formatoGrilla
     DTPFechaPago.Value = Date
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     Unload Me
 End Sub
-
 Private Sub grilla_Click()
     txtNroCuota.Text = grilla.Columns(2).Text
     txtFechaVto.Text = grilla.Columns(3).Text
@@ -570,7 +564,6 @@ Private Sub grilla_Click()
         cmdPagar.Enabled = True
     End If
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 11 Step 1

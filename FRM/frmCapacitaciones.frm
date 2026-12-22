@@ -336,7 +336,6 @@ Private Sub cmdCancelar_Click()
     txtCurso.Locked = True
     grilla.Enabled = True
 End Sub
-
 Private Sub cmdEliminar_Click()
     If txtCurso.Text = "" Then
         MsgBox "Primero debe elegir una capacitacion", vbOKOnly + vbInformation, "Capacitacion"
@@ -354,11 +353,9 @@ Private Sub cmdEliminar_Click()
         End If
     End If
 End Sub
-
 Private Sub cmdGrabar_Click()
     If txtCurso.Text = "" Then MsgBox "Primero debe agregar el nombre del curso", vbOKOnly + vbInformation, "Capacitaciones": txtCurso.SetFocus: Exit Sub
     On Error GoTo LineaError
-    
     If Modi = True Then
         With rsCapacitaciones
             .Requery
@@ -382,10 +379,8 @@ Private Sub cmdGrabar_Click()
         txtCurso.Locked = True
         txtCurso.Text = ""
     End If
-    
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdModificar_Click()
     If txtCurso.Text = "" Then
         MsgBox "Primero debe elegir una capacitacion", vbOKOnly + vbInformation, "Capacitacion"
@@ -397,7 +392,6 @@ Private Sub cmdModificar_Click()
         Modi = True
     End If
 End Sub
-
 Private Sub cmdNuevo_Click()
     txtCurso.Locked = False
     HabilitarBotones False, True
@@ -406,11 +400,9 @@ Private Sub cmdNuevo_Click()
     txtCurso.Text = ""
     Modi = False
 End Sub
-
 Private Sub cmdSalir_Click()
     Unload Me
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     Capacitaciones
@@ -420,12 +412,10 @@ Private Sub Form_Load()
     txtCurso.Text = ""
     HabilitarBotones True, False
 End Sub
-
 Private Sub grilla_Click()
     lblID.Caption = grilla.Text
     txtCurso.Text = grilla.Text
 End Sub
-
 Sub HabilitarBotones(estado1 As Boolean, estado2 As Boolean)
     cmdNuevo.Enabled = estado1
     cmdModificar.Enabled = estado1
@@ -434,7 +424,6 @@ Sub HabilitarBotones(estado1 As Boolean, estado2 As Boolean)
     cmdGrabar.Enabled = estado2
     cmdCancelar.Enabled = estado2
 End Sub
-
 Private Sub txtCurso_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub

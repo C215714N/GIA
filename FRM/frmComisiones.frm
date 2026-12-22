@@ -393,7 +393,6 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
 Private Sub Form_Load()
     Centrar Me
     dtpDesde.Value = Date
@@ -401,20 +400,16 @@ Private Sub Form_Load()
     txtCuota.Text = ""
     txtComision.Text = ""
 End Sub
-
 Private Sub cmdConsultar_Click()
     On Error GoTo Error
     If txtCuota.Text = "" Then MsgBox "Debe elegir una cuota a consultar", vbOKOnly + vbInformation, "Comisiones": txtCuota.SetFocus: Exit Sub
     If txtComision.Text = "" Then MsgBox "Debe ingresar una comision", vbOKOnly + vbInformation, "Comisiones": txtComision.SetFocus: Exit Sub
     Dim fecha1 As Date
     Dim fecha2 As Date
-    
     fecha1 = dtpDesde.Value
     fecha2 = dtpHasta.Value
-    
     fecha1 = Format(fecha1, "mm/dd/yyyy")
     fecha2 = Format(fecha2, "mm/dd/yyyy")
-             
     With rsPlanDePago
         If .State = 1 Then .Close
         .Open "SELECT sum(totalcobrado), sum((totalcobrado)*" & Int(txtComision.Text) & "/100) FROM plandepago WHERE fechapago BETWEEN#" & fecha1 & "# AND #" & fecha2 & "# AND nrocuota=" & Int(txtCuota.Text), Cn, adOpenDynamic, adLockPessimistic
@@ -423,19 +418,15 @@ Private Sub cmdConsultar_Click()
         lblTotalComisiones.Caption = Format(lblTotalComisiones.Caption, "currency")
         lblTotalCobrado.Caption = Format(lblTotalCobrado.Caption, "Currency")
     End With
-
     With rsPlanDePago
         If .State = 1 Then .Close
         .Open "SELECT codalumno as [Codigo],nrocuota as [N°],fechapago as [Fecha],totalcobrado as [Monto], ((totalcobrado)*" & Int(txtComision.Text) & "/100) as [Comision] FROM plandepago WHERE fechapago BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND nrocuota=" & Int(txtCuota.Text), Cn, adOpenDynamic, adLockPessimistic
     End With
-
     Set grilla.DataSource = rsPlanDePago
     formatoGrilla
     lblTotalAlumnos.Caption = rsPlanDePago.RecordCount
-
 Error:
     End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 4
@@ -453,4 +444,3 @@ Sub formatoGrilla()
         grilla.Columns(N).Alignment = dbgCenter
     Next
 End Sub
-

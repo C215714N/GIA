@@ -368,10 +368,8 @@ Attribute VB_Exposed = False
 Private Sub cmdConsultar_Click()
     Dim desde As Date
     Dim hasta As Date
-    
     desde = Format(dtpDesde.Value, "mm/dd/yyyy")
     hasta = Format(dtpHasta.Value, "mm/dd/yyyy")
-    
     With rsExamenes
         If .State = 1 Then .Close
         If optBuscar(0).Value = True Then
@@ -387,7 +385,6 @@ Private Sub cmdConsultar_Click()
     cmdExportar.Enabled = True
     cmdDiploma.Enabled = False
 End Sub
-
 Private Sub cmdDiploma_Click()
     With rsDiplomas
         If .State = 1 Then .Close
@@ -405,17 +402,12 @@ Private Sub cmdDiploma_Click()
             MsgBox "Este diploma ya ha sido retirado el dia " & !fecharetiro, vbCritical, "Diplomas"
         End If
     End With
-    
-
 End Sub
-
 Private Sub cmdExportar_Click()
     Call Exportar_Datagrid(grilla.ApproxCount)
 End Sub
-
 Private Sub cmdImprimir_Click()
     If Label3.Caption = "0 Alumnos" Then MsgBox "Primero realice la busqueda", vbCritical, "Examenes": Exit Sub
-    
     Set dtrNotas.DataSource = rsExamenes
     dtrNotas.LeftMargin = 1
     dtrNotas.Sections("Seccion5").Controls("lblalumnos").Caption = rsExamenes.RecordCount
@@ -424,22 +416,18 @@ Private Sub cmdImprimir_Click()
     dtrNotas.Caption = "Examenes"
     Me.Enabled = False
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     dtpDesde.Day = 1
     dtpDesde.Month = Month(Date)
     dtpDesde.Year = Year(Date)
     dtpHasta.Value = Date
-
 End Sub
-
 Private Sub Exportar_Datagrid(TotalFilas As Long)
     Me.MousePointer = vbHourglass
     Set obj_excel = CreateObject("Excel.Application")
     Set obj_Libro = obj_excel.workbooks.Open("T:\Examenes.xls")
     Set obj_Hoja = obj_excel.ActiveSheet
-       
     Columna = 0
     For X = 0 To grilla.Columns.Count - 1
         If grilla.Columns(X).Visible Then
@@ -454,13 +442,11 @@ Private Sub Exportar_Datagrid(TotalFilas As Long)
     With obj_Hoja
         .Columns("A:Z").autofit
     End With
-    
     Me.MousePointer = vbDefault
     Set obj_Hoja = Nothing
     Set obj_Libro = Nothing
     Set obj_excel = Nothing
 End Sub
-
 Private Sub grilla_Click()
     If Label3.Caption = "0 Alumnos" Then
         cmdDiploma.Enabled = False
@@ -468,10 +454,8 @@ Private Sub grilla_Click()
         cmdDiploma.Enabled = True
     End If
 End Sub
-
 Sub formatoGrilla()
     For N = 1 To N = 12
         grilla.Columns(N) = 300
     Next
 End Sub
-

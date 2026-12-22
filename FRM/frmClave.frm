@@ -271,7 +271,6 @@ Private Sub cmdIngresar_Click()
         Me.Hide
         MDI.Show
         MDI.StatusBar1.Panels(5).Text = "Usuario: " & "Administrador"
-        
         Exit Sub
 '''Usuario Operador - Permisos Instruccion
     ElseIf txtUsuario.Text = "Operador" And txtClave.Text = "AulaPC" Then
@@ -321,12 +320,10 @@ Private Sub cmdIngresar_Click()
         Me.Hide
         Exit Sub
     End If
-        
     '''declaro variables para las fechas
     Dim fecha As Date
     Dim fechafutura As Date
     fecha = Format(DTPFecha.Value, "dd/mm/yyyy")
-    
     Control
 ''' Control de Fecha usuario Administracion
     If DateDiff("d", rsControl!ultimafecha, fecha) > 10 Then
@@ -337,7 +334,6 @@ Private Sub cmdIngresar_Click()
     dtpFechaFutura.Day = 1
     dtpFechaFutura.Month = Month(Date)
     dtpFechaFutura.Year = Year(Date)
-    
     If dtpFechaFutura.Month = 12 Then
         dtpFechaFutura.Month = 1
         dtpFechaFutura.Year = dtpFechaFutura.Year + 1
@@ -345,11 +341,9 @@ Private Sub cmdIngresar_Click()
         dtpFechaFutura.Month = dtpFechaFutura.Month + 1
         dtpFechaFutura.Year = DTPFecha.Year
     End If
-    
     '''aplico formato a las variables de fechas
     fechafutura = Format(dtpFechaFutura.Value, "mm/dd/yyyy")
     fecha = Format(DTPFecha.Value, "mm/dd/yyyy")
-
     '''controla que no se ingrese con fecha anterior a la ya ingresada
     If DTPFecha.Value < rsControl!ultimafecha Then
         MsgBox "No puede ingresar al sistema con esa fecha", vbOKOnly + vbInformation, "Gestion Integral del Alumno"
@@ -372,7 +366,6 @@ Private Sub cmdIngresar_Click()
             MDI.subPP.Visible = False
             MDI.SubPresupuesto.Visible = False
             MDI.StatusBar1.Panels(5).Text = "Usuario: Administracion"
-            
     '''Usuario Supervisor - Gestion de Bajas y Egresos
         ElseIf txtUsuario.Text = "ADMINISTRACION" And txtClave.Text = "ControlSV" Then
             Usuario = txtUsuario.Text
@@ -385,7 +378,6 @@ Private Sub cmdIngresar_Click()
             MDI.subGrupoArmado.Visible = True
             MDI.g56.Visible = True
             MDI.StatusBar1.Panels(5).Text = "Usuario: Supervisor"
-            
     '''Usuario Cobranzas - Gestion Comercial
         ElseIf txtUsuario.Text = "COBRANZA" And txtClave.Text = "llamados" Then
             Usuario = txtUsuario.Text
@@ -411,7 +403,6 @@ Private Sub cmdIngresar_Click()
             MDI.SubPresupuesto.Visible = False
             MDI.subContabilidad.Visible = False
             MDI.g2.Visible = False
-                        
        '''error de ingreso
         Else
             MsgBox "Usuario o clave incorrecta." & vbNewLine & "Ingrese un usuario y contraseña validos", vbOKOnly + vbInformation, "Gestion Integral del Alumno": txtUsuario.SetFocus: Exit Sub
@@ -441,7 +432,6 @@ Private Sub cmdIngresar_Click()
                 .Requery
             Loop
         End With
-
 continuar:
 '''RECARGO FUERA DE MES
     Control
@@ -458,7 +448,6 @@ continuar:
             .MoveNext
         Loop
     End With
-            
 SituacionDeCartera:
             With rsControl
                 .Close
@@ -471,7 +460,6 @@ SituacionDeCartera:
                 .Open "SELECT p.codalumno, MIN(p.nrocuota) as Cuota, SUM(p.Deudatotal) as Deuda, SUM(p.CuotasDebidas) as CuotasDebidas,  DATEDIFF('m',Min(p.fechavto),#" & fechafutura & "#) AS Meses, MAX(p.NroCuota) AS MaxCuota,max(V.Cuotas) AS UltimaCuota FROM plandepago as p, verificaciones as v WHERE v.codalumno=p.codalumno AND p.cuotasdebidas > 0 AND p.fechavto<#" & fechafutura & "# GROUP BY p.codalumno ORDER BY p.codalumno", Cn, adOpenDynamic, adLockPessimistic
                 .MoveFirst
             End With
-            
             With rsMarcar
                 If .State = 1 Then .Close
                 .Open "SELECT * FROM marcas ORDER BY codalumno", Cn, adOpenDynamic, adLockPessimistic
@@ -490,14 +478,12 @@ SituacionDeCartera:
                     ElseIf !CodAlumno = rsPlanDePago!CodAlumno Then
                         !cuota = rsPlanDePago!cuota
                         !deuda = rsPlanDePago!deuda
-                        
                     ''' Recargos meses anteriores
                         If rsPlanDePago!maxcuota = rsPlanDePago!ultimacuota And rsPlanDePago!Meses > rsPlanDePago!CuotasDebidas Then
                             !cantidadcuotas = rsPlanDePago!Meses
                         Else
                             !cantidadcuotas = rsPlanDePago!CuotasDebidas
                         End If
-                        
                         !cobrado = 0
                         !pago = 0
                         .UpdateBatch
@@ -518,7 +504,6 @@ SituacionDeCartera:
         rsControl.MoveFirst
         rsControl.UpdateBatch
         End If
-          
 Recargo:
     ''' RECARGO PRIMER VENCIMIENTO
         Control
@@ -544,7 +529,6 @@ Recargo:
                 .UpdateBatch
             Loop
         End With
-        
 fecha:
     '''modifica la ultima fecha en la tabla control
         Control
@@ -552,7 +536,6 @@ fecha:
             !ultimafecha = DTPFecha.Value
             .UpdateBatch
         End With
-        
 '''ACCESO FORMULARIO PRINCIPAL
         MDI.Caption = frmClave.Caption
         Me.Hide
@@ -560,11 +543,9 @@ fecha:
         MDI.StatusBar1.Panels(5).Text = "Usuario: " & txtUsuario.Text
     End If
 End Sub
-
 Private Sub cmdIngresar_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
-
 Private Sub cmdSalir_Click()
     a = MsgBox("¿Esta seguro que desea Salir?", vbYesNo + vbQuestion, "Gestion Integral del Alumno")
     If a = vbYes Then
@@ -579,7 +560,6 @@ Sub registroCartera()
             '''Situacion al dia de la Fecha
                 .Open "SELECT cantidadcuotas * 30 -30 AS [Dias], count(codalumno) as [Total de Alumnos], sum(deuda) AS [Deuda], sum(cobrado) AS [Cobranza], sum(pago) AS [Total Cobrado], sum(cobrado) * 100 / sum(deuda) AS [Porcentaje Cobrado], sum(deuda) - sum(cobrado) AS [Resto a Cobrar] FROM marcas WHERE cantidadcuotas > 0 GROUP BY cantidadcuotas", Cn, adOpenDynamic, adLockPessimistic
                 .MoveFirst
-               
             '''Carga el Registro en la Tabla Situaciones de Cartera
                 With rsSituacionesDeCartera
                     If .State = 1 Then .Close
@@ -599,7 +579,6 @@ Sub registroCartera()
                         .UpdateBatch
                     Loop
                 End With
-                
             ''' Variables de Totales
                 Dim alumnos As Long
                 Dim Cobranza As Long
@@ -611,12 +590,10 @@ Sub registroCartera()
                 Cobranza = 0
                 totalcobrado = 0
                 resto = 0
-
             ''' Totales de Ultima Fecha
                 .Close
                 .Open "SELECT cantidadcuotas * 30 - 30 , COUNT(codalumno), SUM(deuda), SUM(cobrado), SUM(pago), SUM(cobrado) * 100 / SUM(deuda), SUM(deuda) - sum(cobrado) FROM marcas WHERE cantidadcuotas > 0 GROUP BY cantidadcuotas", Cn, adOpenDynamic, adLockPessimistic
                 .MoveFirst
-        
                 Do Until .EOF
                     alumnos = alumnos + !expr1001
                     deuda = deuda + !expr1002
@@ -626,7 +603,6 @@ Sub registroCartera()
                     .UpdateBatch
                     .MoveNext
                 Loop
-                
                 '''agrega totales a la ultima fecha
                 With rsTotalesSituaciones
                     If .State = 1 Then .Close
@@ -653,7 +629,6 @@ End Sub
 Private Sub txtClave_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then cmdIngresar_Click
 End Sub
-
 Private Sub txtUsuario_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
