@@ -443,36 +443,55 @@ Attribute VB_Exposed = False
 
 Private Sub Form_Load()
     Centrar Me
-    Contabilidad
-    Cuentas
     dtpDesde.Value = Date
     dtpHasta.Value = Date
-    Adodc.CursorLocation = adUseClient
-    Adodc.ConnectionString = DbCon
+    With Adodc
+        .ConnectionString = DbCon
+        .CursorLocation = adUseServer      ' cursor de servidor: no materializa todo en el cliente
+        .CursorType = adOpenForwardOnly    ' solo lectura hacia adelante (mas rapido)
+        .LockType = adLockReadOnly         ' solo lectura
+        .CacheSize = 100
+    End With
 End Sub
 
 Private Sub cmdBuscar_Click()
     ''error al colocar fechas en orden inverso
-    If dtpHasta.Value < dtpDesde.Value Then MsgBox "Fechas incorrectas", vbCritical + vbOKOnly, "Consultar Cuentas": dtpDesde.SetFocus: Exit Sub
-    
-    ''' cambio formato de fecha a las variables
+    If dtpHasta.Value < dtpDesde.Value Then
+        MsgBox "Fechas incorrectas", vbCritical + vbOKOnly, "Consultar Cuentas"
+        dtpDesde.SetFocus
+        Exit Sub
+    End If
+
+    ''' cambio formato de fecha a las variables (formato EE.UU. que entiende Jet/Access)
     fecha1 = Format(dtpDesde.Value, "mm/dd/yyyy")
     fecha2 = Format(dtpHasta.Value, "mm/dd/yyyy")
-    
-''' consulta cuentas en las fechas y muestra en grilla
-    
+
+    ''' Limpia grilla antes de recargar
+    Adodc.RecordSource = ""
+    Adodc.Refresh
+    Set grilla.DataSource = Nothing
+
+    ''' consulta cuentas en las fechas y muestra en grilla
     If Clave = "cobranza" Then
-        Adodc.RecordSource = "SELECT Cuenta, sum(Debe) as [DEBE], sum(Haber) AS [HABER] FROM contabilidad WHERE cuenta='CAJA ADMINISTRACION' AND Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND detalle like 'alumno %' or cuenta='Descuento' AND Fecha BETWEEN#" & fecha1 & "# AND #" & fecha2 & "# AND detalle LIKE 'alumno %' or cuenta='ARANCELES CURSOS' AND Fecha BETWEEN#" & fecha1 & "# AND #" & fecha2 & "# GROUP BY cuenta"
-        Adodc.Refresh
-        Set grilla.DataSource = Adodc
-        grilla.Columns(0).Width = 3000
+        Adodc.RecordSource = _
+            "SELECT Cuenta, Sum(Debe) AS [DEBE], Sum(Haber) AS [HABER] " & _
+            "FROM contabilidad " & _
+            "WHERE Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# " & _
+            "  AND ( (Cuenta = 'CAJA ADMINISTRACION' AND Detalle LIKE 'alumno %') " & _
+            "      OR (Cuenta = 'Descuento' AND Detalle LIKE 'alumno %') " & _
+            "      OR (Cuenta = 'ARANCELES CURSOS') ) " & _
+            "GROUP BY Cuenta"
     Else
-        Adodc.RecordSource = "SELECT Cuenta, sum(Debe) as [DEBE], sum(Haber) as [HABER] FROM contabilidad WHERE  Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# GROUP BY cuenta"
-        Adodc.Refresh
-        Set grilla.DataSource = Adodc
-        grilla.Columns(0).Width = 3000
+        Adodc.RecordSource = _
+            "SELECT Cuenta, Sum(Debe) AS [DEBE], Sum(Haber) AS [HABER] " & _
+            "FROM contabilidad " & _
+            "WHERE Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# " & _
+            "GROUP BY Cuenta"
     End If
-    
+
+    Adodc.Refresh
+    Set grilla.DataSource = Adodc
+    grilla.Columns(0).Width = 3000
 End Sub
 
 
@@ -492,71 +511,57 @@ End Sub
 
 Private Sub grilla_Click()
 
-If Clave = "cobranza" Then cmdDetalle.Enabled = True: Exit Sub
-
-
-'''busca la cuenta para saber si tiene saldo deudor o acreedor
-With rsCuentas
-    If .State = 1 Then .Close
-    .Open "SELECT tipo FROM cuentas WHERE cuenta='" & grilla.Columns(0).Text & "'", Cn, adOpenDynamic, adLockPessimistic
-    .MoveFirst
-End With
+    If Clave = "cobranza" Then cmdDetalle.Enabled = True: Exit Sub
 
     ''' asigna fecha como parametro de fecha anterior a:
     fecha1 = Format(dtpDesde.Value, "mm/dd/yyyy")
-    '''habilita boton detalle
+    ''' habilita boton detalle
     cmdDetalle.Enabled = True
-    
-    '''asigna los saldos a las variables
+
+    ''' asigna los saldos a las variables
     If grilla.Columns(1).Text = "" Then
         SaldoDeudor = 0
     Else
         SaldoDeudor = grilla.Columns(1).Text
     End If
-    
+
     If grilla.Columns(2).Text = "" Then
         SaldoAcreedor = 0
     Else
         SaldoAcreedor = grilla.Columns(2).Text
     End If
-    
-'''calcula saldo anterior y saldo actual
-If rsCuentas!tipo = "DEBE" Then
-    
-    With rsContabilidad
+
+    ''' busca el tipo de cuenta para saber si es deudora o acreedora
+    With rsCuentas
         If .State = 1 Then .Close
-        .Open "SELECT sum(debe)-sum(haber) FROM contabilidad WHERE cuenta='" & grilla.Columns(0).Text & "' AND fecha<#" & fecha1 & "#", Cn, adOpenDynamic, adLockPessimistic
-        On Error GoTo Error
-        SaldoAnterior = !expr1000
-        lblSaldoActual.Caption = FormatCurrency(SaldoAnterior + SaldoDeudor - SaldoAcreedor)
-        lblSaldoAnterior.Caption = FormatCurrency(SaldoAnterior)
-        Exit Sub
+        .Open "SELECT tipo FROM cuentas WHERE cuenta='" & grilla.Columns(0).Text & "'", Cn, adOpenForwardOnly, adLockReadOnly
     End With
 
-Error:
+    ''' calcula saldo anterior y saldo actual
+    If Not rsCuentas.EOF Then
+        If rsCuentas!tipo = "DEBE" Then
+            With rsContabilidad
+                If .State = 1 Then .Close
+                .Open "SELECT Sum(debe) - Sum(haber) AS SaldoAnt FROM contabilidad WHERE cuenta='" & grilla.Columns(0).Text & "' AND fecha < #" & fecha1 & "#", Cn, adOpenForwardOnly, adLockReadOnly
+                SaldoAnterior = IIf(IsNull(!SaldoAnt), 0, !SaldoAnt)
+                lblSaldoActual.Caption = FormatCurrency(SaldoAnterior + SaldoDeudor - SaldoAcreedor)
+                lblSaldoAnterior.Caption = FormatCurrency(SaldoAnterior)
+            End With
+        Else
+            With rsContabilidad
+                If .State = 1 Then .Close
+                .Open "SELECT Sum(haber) - Sum(debe) AS SaldoAnt FROM contabilidad WHERE cuenta='" & grilla.Columns(0).Text & "' AND fecha < #" & fecha1 & "#", Cn, adOpenForwardOnly, adLockReadOnly
+                SaldoAnterior = IIf(IsNull(!SaldoAnt), 0, !SaldoAnt)
+                lblSaldoActual.Caption = FormatCurrency(SaldoAnterior + SaldoAcreedor - SaldoDeudor)
+                lblSaldoAnterior.Caption = FormatCurrency(SaldoAnterior)
+            End With
+        End If
+    Else
         SaldoAnterior = 0
         lblSaldoActual.Caption = FormatCurrency(SaldoAnterior + SaldoDeudor - SaldoAcreedor)
         lblSaldoAnterior.Caption = FormatCurrency(SaldoAnterior)
-        Exit Sub
-
-Else
-    With rsContabilidad
-        If .State = 1 Then .Close
-        .Open "SELECT sum(haber)-sum(debe) FROM contabilidad WHERE cuenta='" & grilla.Columns(0).Text & "' AND fecha<#" & fecha1 & "#", Cn, adOpenDynamic, adLockPessimistic
-        On Error GoTo error2
-        SaldoAnterior = !expr1000
-        lblSaldoActual.Caption = FormatCurrency(SaldoAnterior + SaldoAcreedor - SaldoDeudor)
-        lblSaldoAnterior.Caption = FormatCurrency(SaldoAnterior)
-        Exit Sub
-    End With
-error2:
-        SaldoAnterior = 0
-        lblSaldoActual.Caption = FormatCurrency(SaldoAnterior + SaldoAcreedor - SaldoDeudor)
-        lblSaldoAnterior.Caption = FormatCurrency(SaldoAnterior)
-        Exit Sub
-
-
-End If
+    End If
+    rsCuentas.Close
 End Sub
 
 Sub formatoGrilla()
