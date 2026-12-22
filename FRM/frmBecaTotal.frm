@@ -589,10 +589,8 @@ Attribute VB_Exposed = False
 Private Sub cmdBuscar_Click()
     Buscar
 End Sub
-
 Private Sub cmdGrabar_Click()
     On Error GoTo LineaError
-    
     With rsAlumnosBecados
         .Find "idreferencial=" & grilla.Columns(0).Text
         !matricula = txtMatricula.Text
@@ -602,15 +600,12 @@ Private Sub cmdGrabar_Click()
         !observaciones = txtObservaciones.Text
         .UpdateBatch
     End With
-    
     '''Restablece los parametros
     txtMatricula.Text = ""
     txtDebe.Text = ""
     txtComision.Text = ""
     dtpCancelacion.Value = Date
-       
     Buscar
-    
 LineaError: ErrCode Err
 End Sub
 Private Sub Form_Load()
@@ -618,7 +613,6 @@ Private Sub Form_Load()
     dtpDesde.Value = Date
     dtpHasta.Value = Date
 End Sub
-
 Private Sub grilla_Click()
     txtMatricula.Text = grilla.Columns(5).Text
     txtDebe.Text = grilla.Columns(6).Text
@@ -627,15 +621,11 @@ Private Sub grilla_Click()
     txtObservaciones.Text = grilla.Columns(10).Text
     cmdGrabar.Enabled = True
 End Sub
-
 Private Sub Buscar()
     Dim desde As Date
     Dim hasta As Date
-    
     desde = Format(dtpDesde.Value, "mm/dd/yyyy")
     hasta = Format(dtpHasta.Value, "mm/dd/yyyy")
-    
-    
     With rsAlumnosBecados
         If .State = 1 Then .Close
         .Open "SELECT sum(matricula),sum(debe),COUNT(*) FROM alumnosbecados WHERE cancelacion BETWEEN #" & desde & "# AND #" & hasta & "#", Cn, adOpenDynamic, adLockPessimistic
@@ -645,11 +635,9 @@ Private Sub Buscar()
         .Close
         .Open "SELECT idreferencial,nya as Alumno, tel1 as Telefono, capac as Curso, Asistente, Matricula,Debe,Comision, Fechasus as Fecha, Cancelacion, b.Observaciones FROM suscripciones as s, alumnosbecados as b WHERE b.idreferencial=s.id AND cancelacion BETWEEN #" & desde & "# AND #" & hasta & "#", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     Set grilla.DataSource = rsAlumnosBecados
     formatoGrilla
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 10
@@ -666,19 +654,15 @@ Sub formatoGrilla()
         grilla.Columns(N).Width = w
     Next
 End Sub
-
 Private Sub txtComision_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub
-
 Private Sub txtDebe_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub
-
 Private Sub txtMatricula_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub
-
 Private Sub txtObservaciones_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub

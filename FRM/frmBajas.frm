@@ -130,14 +130,12 @@ Private Sub cmdConfirmar_Click()
 On Error GoTo LineaError
 If txtmotivo.Text = "" Then MsgBox "Debera escribir el motivo de la baja": txtmotivo.SetFocus: Exit Sub
 If cmbPagoBaja.Text = "" Then MsgBox "Defina si el alumno pago la baja": cmbPagoBaja.SetFocus: Exit Sub
-
 With rsMarcar
     If .State = 1 Then .Close
     .Open "SELECT * FROM marcas WHERE codalumno=" & frmAnalisisDeCuotas.lblCodAlumno.Caption, Cn, adOpenDynamic, adLockPessimistic
     .Requery
     .MoveFirst
 End With
-
 With rsBajas
     If .State = 1 Then .Close
     .Open "SELECT * FROM bajas", Cn, adOpenDynamic, adLockPessimistic
@@ -150,7 +148,6 @@ With rsBajas
     !NroCuota = rsMarcar!cuota
     .Update
 End With
-
 With rsPlanDePago
             If .State = 1 Then .Close
             .Open "SELECT * FROM plandepago WHERE codalumno=" & CodAlumno, Cn, adOpenDynamic, adLockPessimistic
@@ -170,7 +167,6 @@ With rsPlanDePago
                 End If
             Loop
         End With
-        
         With rsVerificaciones
             If .State = 1 Then .Close
             .Open "SELECT codalumno, estado FROM verificaciones WHERE codalumno=" & frmAnalisisDeCuotas.lblCodAlumno.Caption, Cn, adOpenDynamic, adLockPessimistic
@@ -179,13 +175,10 @@ With rsPlanDePago
             !estado = "Baja"
             .UpdateBatch
         End With
-
         frmBajas.Hide
         frmAnalisisDeCuotas.Enabled = True
-        
 LineaError: ErrCode Err
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
 End Sub

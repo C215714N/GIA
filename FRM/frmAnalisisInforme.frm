@@ -99,7 +99,6 @@ Attribute VB_Exposed = False
 Private Sub Form_Load()
     Centrar Me
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     If lblOrigen.Caption = "suscripciones" Then
         frmInformeSuscripciones.Enabled = True

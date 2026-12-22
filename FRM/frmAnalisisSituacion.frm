@@ -295,13 +295,11 @@ Private Sub Form_Load()
     Centrar Me
     Dim CuotasDebidas As Integer
     CuotasDebidas = (Situacion + 30) / 30
-    
     If Situacion = 0 Then
         Label1.Caption = "Analizado " & Situacion
     Else
         Label1.Caption = "Analizado - " & Situacion
     End If
-    
     With rsAnalisisSituacionDeuda
         If .State = 1 Then .Close
         .Open "SELECT codalumno as Alumno, Cuota, Deuda, fechaCompromiso as Compromiso, LPA FROM marcas WHERE cantidadcuotas=" & CuotasDebidas & " AND pago=0 ORDER BY codalumno", Cn, adOpenDynamic, adLockPessimistic
@@ -335,13 +333,11 @@ Private Sub cmdDatos_Click()
         frmVerificaciones.txtCP.Text = !cp
         frmVerificaciones.dtcLocalidad.Text = !localidad
         frmVerificaciones.txtNacionalidad.Text = !nacionalidad
-        
         If (Month(!fechanac) < Month(Date)) Or (Day(!fechanac) <= Day(Date) And Month(!fechanac) = Month(Date)) Then
             frmVerificaciones.txtEdad.Text = DateDiff("yyyy", !fechanac, Date)
         Else:
             frmVerificaciones.txtEdad.Text = DateDiff("yyyy", !fechanac, Date) - 1
         End If
-
         frmVerificaciones.dtpFechaNacimiento.Value = !fechanac
         frmVerificaciones.dtcCapacitacion.Text = !capac
         frmVerificaciones.dtcAsistente.Text = !Asistente
@@ -370,27 +366,21 @@ Private Sub cmdDatos_Click()
             frmVerificaciones.chkExamenes.Value = 1
         End If
     End With
-        
     If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 1 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "0000#")
     If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 2 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "000##")
     If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 3 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "00###")
     If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 4 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "0####")
-
     BotonMarcar = 4
 End Sub
-
 Private Sub cmdMarcar_Click()
     frmMarcar.Label1.Caption = Me.Name
     CodAlumno = grilla.Columns(0).Text
     frmMarcar.Show
     Me.Enabled = False
-
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmSituacionDeCartera.Enabled = True
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 3 Step 1

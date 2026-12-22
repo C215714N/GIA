@@ -429,11 +429,9 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
 Private Sub MDIForm_Load()
     Centrar Me
 End Sub
-
 Private Sub MDIForm_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmClave.Show
     frmClave.Caption = MDI.Caption
@@ -441,30 +439,24 @@ Private Sub MDIForm_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmClave.txtUsuario.Text = ""
     frmClave.txtUsuario.SetFocus
 End Sub
-
 Private Sub mnuLibro_Click()
     frmLibroOperador.Show
 End Sub
-
 Private Sub mnuSalir_Click()
     a = MsgBox("¿Esta seguro que desea Salir?", vbYesNo + vbQuestion, "Gestion Integral del Alumno")
     If a = vbYes Then
         End
     End If
 End Sub
-
 Private Sub mnuSesion_Click()
     Unload Me
 End Sub
-
 Private Sub subAdmGrupos_Click()
     frmGruposArmado.Show
 End Sub
-
 Private Sub subAuditoria_Click()
     frmAuditoria.Show
 End Sub
-
 Private Sub subBackUp_Click()
 '''    FrmBackup.Show
     Dim Origen As String
@@ -477,54 +469,41 @@ Private Sub subBackUp_Click()
             MsgBox "La Copia de Respaldo se Realizo Correctamente", vbInformation + vbOKOnly, "Gestion Integral del Alumno"
     End If
 End Sub
-
 Private Sub subBecaTotal_Click()
     frmBecaTotal.Show
 End Sub
-
 Private Sub subBuscarExamenes_Click()
     frmConsultaExamenes.Show
 End Sub
-
 Private Sub subCapacitacion_Click()
     frmCapacitaciones.Show
 End Sub
-
 Private Sub subCargos_Click()
     frmCargos.Show
 End Sub
-
 Private Sub subclientes_Click()
     frmClientes.Show
 End Sub
-
 Private Sub subCobranza_Click()
     frmBuscarCobranza.Show
 End Sub
-
 Private Sub subComisiones_Click()
     frmComisiones.Show
 End Sub
-
 Private Sub subConsultarCheques_Click()
     frmConsultarCheques.Show
 End Sub
-
 Private Sub subConsultarCtas_Click()
     frmConsultarCuentas.Show
 End Sub
-
 Private Sub subContabilidad_Click()
     frmContabilidad.Show
 End Sub
-
 Private Sub subControl_Click()
     frmControl.Show
 End Sub
-
 Private Sub subCopiarPresupuesto_Click()
     If MsgBox("¿Copiar el presupuesto actual para el mes Praximo?", vbQuestion + vbYesNo, "Copiar Presupuesto") = vbYes Then
-          
     '''Carga el presupuesto del mes en curso
         With rsCuentasPresupuesto
             If .State = 1 Then .Close
@@ -532,7 +511,6 @@ Private Sub subCopiarPresupuesto_Click()
             .Requery
             .MoveFirst
         End With
-        
     '''Abre la tabla presupuesto para agregar las cuentas del mes Praximo
         With rsPresupuesto
             If .State = 1 Then .Close
@@ -545,7 +523,6 @@ Private Sub subCopiarPresupuesto_Click()
                 !pagado = 0
                 !saldo = rsCuentasPresupuesto!deuda
                 !observaciones = ""
-                
                 If Month(Date) = 12 Then
                     !mes = "Enero"
                     !año = Year(Date) + 1
@@ -558,107 +535,81 @@ Private Sub subCopiarPresupuesto_Click()
             Loop
         End With
     End If
-    
     MsgBox "El presupuesto se ha creado correctamente", , "Copia de Presupuesto"
 End Sub
-
 Private Sub subCuentas_Click()
     frmCuentas.Show
 End Sub
-
 Private Sub subCuotas_Click()
     frmBuscarVerificacion.Show
     Analisis = True
 End Sub
-
 Private Sub subCuotasXFecha_Click()
     frmCuotasXFecha.Show
 End Sub
-
 Private Sub subDerechosExamenes_Click()
     frmDerechosExamenes.Show
 End Sub
-
 Private Sub subDiplomas_Click()
     frmDiplomasEntregados.Show
 End Sub
-
 Private Sub subEgresados_Click()
     frmEgresados.Show
 End Sub
-
 Private Sub subEliminarReservas_Click()
     frmEliminarReservas.Show
 End Sub
-
 Private Sub subEquipos_Click()
     frmEquipos.Show
 End Sub
-
 Private Sub subExamenes_Click()
     frmExamenes.Show
 End Sub
-
 Private Sub subInformeBajas_Click()
     frmInformeBajas.Show
 End Sub
-
 Private Sub subInformeSuscripciones_Click()
     frmInformeSuscripciones.Show
 End Sub
-
 Private Sub subInformesVerificaciones_Click()
     frmInformeVerificados.Show
 End Sub
-
 Private Sub subLibroDeAula_Click()
     frmLibroArmado.Show
 End Sub
-
 Private Sub subManuales_Click()
     frmControlLibros.Show
 End Sub
-
 Private Sub SubMarcas_Click()
     frmMarcas.Show
 End Sub
-
 Private Sub subMatriculas_Click()
     frmMatriculas.Show
 End Sub
-
 Private Sub subnuevaorden_Click()
     frmNuevaOrden.Show
 End Sub
-
 Private Sub subNuevoCheque_Click()
     frmNuevoCheque.Show
 End Sub
-
 Private Sub subordenes_Click()
     frmConsultarOrdenes.Show
 End Sub
-
 Private Sub subPersonal_Click()
     frmPersonal.Show
 End Sub
-
 Private Sub subPP_Click()
     frmPP.Show
 End Sub
-
 Private Sub SubPresupuesto_Click()
     frmPresupuesto.Show
 End Sub
-
 Private Sub subReingresos_Click()
     frmReingresos.Show
 End Sub
-
 Private Sub subReservas_Click()
     frmReservas.Show
 End Sub
-
 Private Sub subRestaurar_Click()
     Dim Origen As String
     Dim Destino As String
@@ -669,33 +620,25 @@ Private Sub subRestaurar_Click()
             Fs.CopyFile Destino, Origen
             MsgBox "La Restauracion se Realizo Correctamente", vbInformation + vbOKOnly, "Gestion Integral del Alumno"
     End If
-
 End Sub
-
 Private Sub SubSituacion_Click()
     frmSituacionDeCartera.Show
 End Sub
-
 Private Sub subStatus_Click()
     frmStatus.Show
 End Sub
-
 Private Sub subSuscripciones_Click()
     frmSuscripciones.Show
 End Sub
-
 Private Sub subUltimasCuotas_Click()
     frmUltimasCuotas.Show
 End Sub
-
 Private Sub subVentaManual_Click()
     frmVentaManuales.Show
 End Sub
-
 Private Sub subVerificaciones_Click()
     frmVerificaciones.Show
 End Sub
-
 Private Sub subViaticos_Click()
     frmViaticos.Show
 End Sub

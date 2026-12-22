@@ -265,7 +265,6 @@ Private Sub Form_Load()
         Loop
     End With
     lblPlanDePago.Caption = List2.ListCount
-
     dtpFechaFutura.Value = Date
     If dtpFechaFutura.Month = 12 Then
         dtpFechaFutura.Month = 1
@@ -275,11 +274,9 @@ Private Sub Form_Load()
         dtpFechaFutura.Month = dtpFechaFutura.Month + 1
     End If
 End Sub
-
 Private Sub btnActualizar_Click()
     Dim fechafutura As Date
     fechafutura = Format(dtpFechaFutura.Value, "mm/dd/yyyy")
-        
     '''actualiza la info de situacion de cartera en marcas
     ''' consulta cuotas debidas a la fecha
     With rsPlanDePago
@@ -287,7 +284,6 @@ Private Sub btnActualizar_Click()
         .Open "SELECT p.codalumno,min(p.nrocuota) as Cuota, sum(p.Deudatotal) as Deuda,sum(p.CuotasDebidas) as CuotasDebidas,  DateDiff('m',Min(p.fechavto),#" & fechafutura & "#) AS Meses, Max(p.NroCuota) AS MaxCuota,max(V.Cuotas) AS UltimaCuota FROM plandepago as p, verificaciones as v WHERE v.codalumno=p.codalumno AND p.cuotasdebidas > 0 AND p.fechavto<#" & fechafutura & "# AND p.codalumno>=" & Int(txtCodigo.Text) & " GROUP BY p.codalumno ORDER BY p.codalumno", Cn, adOpenDynamic, adLockPessimistic
         .MoveFirst
     End With
-    
     With rsMarcar
         If .State = 1 Then .Close
         .Open "SELECT * FROM marcas WHERE codalumno>=" & txtCodigo.Text & " ORDER BY codalumno", Cn, adOpenDynamic, adLockPessimistic
