@@ -317,7 +317,7 @@ Begin VB.Form frmConsultarCuentas
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Format          =   109445121
+      Format          =   124190721
       CurrentDate     =   41334
    End
    Begin MSComCtl2.DTPicker dtpHasta 
@@ -338,7 +338,7 @@ Begin VB.Form frmConsultarCuentas
          Italic          =   0   'False
          Strikethrough   =   0   'False
       EndProperty
-      Format          =   109445121
+      Format          =   124190721
       CurrentDate     =   41332
    End
    Begin isButtonTest.isButton cmdBuscar 
@@ -440,6 +440,7 @@ Attribute VB_Exposed = False
     
     Option Compare Text
 
+
 Private Sub Form_Load()
     Centrar Me
     Contabilidad
@@ -461,7 +462,7 @@ Private Sub cmdBuscar_Click()
 ''' consulta cuentas en las fechas y muestra en grilla
     
     If Clave = "cobranza" Then
-        Adodc.RecordSource = "SELECT Cuenta, round(sum(Debe),2) as [DEBE], round(sum(Haber),2) AS [HABER] FROM contabilidad WHERE cuenta='CAJA ADMINISTRACION' AND Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND detalle like 'alumno %' or cuenta='Descuento' AND Fecha BETWEEN#" & fecha1 & "# AND #" & fecha2 & "# AND detalle LIKE 'alumno %' or cuenta='ARANCELES CURSOS' AND Fecha BETWEEN#" & fecha1 & "# AND #" & fecha2 & "# GROUP BY cuenta"
+        Adodc.RecordSource = "SELECT Cuenta, sum(Debe) as [DEBE], sum(Haber) AS [HABER] FROM contabilidad WHERE cuenta='CAJA ADMINISTRACION' AND Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND detalle like 'alumno %' or cuenta='Descuento' AND Fecha BETWEEN#" & fecha1 & "# AND #" & fecha2 & "# AND detalle LIKE 'alumno %' or cuenta='ARANCELES CURSOS' AND Fecha BETWEEN#" & fecha1 & "# AND #" & fecha2 & "# GROUP BY cuenta"
         Adodc.Refresh
         Set grilla.DataSource = Adodc
         grilla.Columns(0).Width = 3000
