@@ -4,7 +4,7 @@ Begin VB.Form frmControl
    BackColor       =   &H00662200&
    BorderStyle     =   1  'Fixed Single
    Caption         =   "Control"
-   ClientHeight    =   3200
+   ClientHeight    =   2805
    ClientLeft      =   5160
    ClientTop       =   3645
    ClientWidth     =   6885
@@ -14,7 +14,7 @@ Begin VB.Form frmControl
    MaxButton       =   0   'False
    MDIChild        =   -1  'True
    MinButton       =   0   'False
-   ScaleHeight     =   2790
+   ScaleHeight     =   2805
    ScaleWidth      =   6885
    Begin VB.Frame Frame1 
       BackColor       =   &H00662200&
@@ -450,7 +450,7 @@ Begin VB.Form frmControl
       Height          =   420
       Left            =   5400
       TabIndex        =   18
-      Top             =   1560
+      Top             =   1080
       Width           =   1335
       _ExtentX        =   2355
       _ExtentY        =   741
@@ -479,7 +479,7 @@ Begin VB.Form frmControl
       Height          =   420
       Left            =   5400
       TabIndex        =   19
-      Top             =   960
+      Top             =   600
       Width           =   1335
       _ExtentX        =   2355
       _ExtentY        =   741
@@ -508,7 +508,7 @@ Begin VB.Form frmControl
       Height          =   420
       Left            =   5400
       TabIndex        =   20
-      Top             =   360
+      Top             =   120
       Width           =   1335
       _ExtentX        =   2355
       _ExtentY        =   741
@@ -539,7 +539,7 @@ Begin VB.Form frmControl
       Height          =   420
       Left            =   5400
       TabIndex        =   21
-      Top             =   2160
+      Top             =   2040
       Width           =   1335
       _ExtentX        =   2355
       _ExtentY        =   741
@@ -566,63 +566,36 @@ Begin VB.Form frmControl
          Strikethrough   =   0   'False
       EndProperty
    End
+   Begin isButtonTest.isButton cmdIndices 
+      Height          =   420
+      Left            =   5400
+      TabIndex        =   27
+      Top             =   1560
+      Width           =   1335
+      _ExtentX        =   2355
+      _ExtentY        =   741
+      Icon            =   "frmControl.frx":3432
+      Style           =   8
+      Caption         =   "     Indices"
+      IconSize        =   18
+      IconAlign       =   1
+      CaptionAlign    =   1
+      iNonThemeStyle  =   0
+      Tooltiptitle    =   ""
+      ToolTipIcon     =   0
+      ToolTipType     =   0
+      ttForeColor     =   0
+      BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
+         Name            =   "Century Gothic"
+         Size            =   9.75
+         Charset         =   0
+         Weight          =   400
+         Underline       =   0   'False
+         Italic          =   0   'False
+         Strikethrough   =   0   'False
+      EndProperty
+   End
 End
-    Begin isButtonTest.isButton cmdIndices 
-
-       Height          =   420
-
-       Left            =   5400
-
-       TabIndex        =   22
-
-       Top             =   2640
-
-       Width           =   1335
-
-       _ExtentX        =   2355
-
-       _ExtentY        =   741
-
-       Style           =   8
-
-       Caption         =   "     Crear Indices"
-
-       IconSize        =   18
-
-       IconAlign       =   1
-
-       CaptionAlign    =   1
-
-       iNonThemeStyle  =   0
-
-       Tooltiptitle    =   ""
-
-       ToolTipIcon     =   0
-
-       ToolTipType     =   0
-
-       ttForeColor     =   0
-
-       BeginProperty Font {0BE35203-8F91-11CE-9DE3-00AA004BB851} 
-
-          Name            =   "Century Gothic"
-
-          Size            =   9.75
-
-          Charset         =   0
-
-          Weight          =   400
-
-          Underline       =   0   'False
-
-          Italic          =   0   'False
-
-          Strikethrough   =   0   'False
-
-       EndProperty
-
-    End
-
 Attribute VB_Name = "frmControl"
 Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
@@ -761,8 +734,10 @@ Sub HabilitarCuadros(estado1 As Boolean)
     txtDerechoExamen.Locked = estado1
     txtExamenFinal.Locked = estado1
 End Sub
-
-Private Sub cmdIndices_Click()
-    On Error Resume Next
-    CrearIndices
-End Sub
+
+
+Private Sub cmdIndices_Click()
+    On Error Resume Next
+    CrearIndices
+End Sub
+
