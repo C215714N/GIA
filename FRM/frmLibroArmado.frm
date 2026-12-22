@@ -176,7 +176,6 @@ Private Sub cmdBuscar_Click()
                 On Error GoTo LineaError
             End If
     End With
-    
     '''busca los alumnos del curso
     With rsAlumnosArmado
         If .State = 1 Then .Close
@@ -185,35 +184,27 @@ Private Sub cmdBuscar_Click()
             MsgBox "No se encontraron alumnos en este grupo", vbExclamation, "Gestion Integral del Alumno"
         End If
     End With
-    
     Set grilla.DataSource = rsAlumnosArmado
     formatoGrilla
-    
 LineaError: ErrCode Err
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
-    
     '''consulta los cursos
     With rsGruposDeArmado
         If .State = 1 Then .Close
         .Open "SELECT id,(dia + ' - ' + horario) as curso FROM gruposdearmado", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
         ''' carga cursos en DataCombo
     Set dtcCurso.RowSource = rsGruposDeArmado
     dtcCurso.BoundColumn = "curso"
     dtcCurso.ListField = "curso"
     formatoGrilla
-
 End Sub
-
 Private Sub grilla_DblClick()
     frmLibro.Show
     frmLibro.lblFormulario.Caption = Me.Caption
     CodAlumno = frmLibroArmado.grilla.Columns(0).Text
- 
     With rsVerificaciones
         If .State = 1 Then .Close
         .Open "SELECT  nya, FechaVerif,cuotas ,capac FROM verificaciones WHERE codalumno=" & CodAlumno, Cn, adOpenDynamic, adLockPessimistic
@@ -223,20 +214,16 @@ Private Sub grilla_DblClick()
         frmLibro.lblDuracion.Caption = !cuotas & " Meses"
         frmLibro.lblCapacitacion.Caption = !capac
     End With
-
     With rsLibro
         If .State = 1 Then .Close
         .Open "SELECT numClase as [N°],Fecha,Tema FROM librodeaula WHERE codalumno=" & CodAlumno & " ORDER BY NumClase", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     Set frmLibro.grilla.DataSource = rsLibro
     frmLibro.formatoGrilla
     Me.Enabled = False
 End Sub
-
 Sub formatoGrilla()
     For N = 0 To 1 Step 1
         grilla.Columns(N).Width = 800 + N * 2000
     Next
 End Sub
-

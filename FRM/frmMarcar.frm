@@ -170,15 +170,12 @@ Private Sub cmdGrabar_Click()
             .UpdateBatch
     End With
     Unload Me
-    
 LineaError: ErrCode Err
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     DTPFecha.Value = Date
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     ''' muestra la ventana desde donde viene
     If Label1.Caption = "frmCuotasXFecha" Then
@@ -194,7 +191,6 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
         frmMarcas.Enabled = True
         rsMarcas.Requery
     End If
-    
     '''si se llega desde cuotas x fecha actualiza grilla
     If CuotasXFecha = True Then rsCuotasXFecha.Requery: frmCuotasXFecha.formatoGrilla
 End Sub

@@ -471,22 +471,17 @@ Attribute VB_Exposed = False
 Private Sub chkAbona_KeyPress(KeyAscii As Integer)
     If KeyAscii = 13 Then dtpDesde.SetFocus
 End Sub
-
 Private Sub chkLlama_KeyPress(KeyAscii As Integer)
     If KeyAscii = 13 Then chkPasa.SetFocus
 End Sub
-
 Private Sub chkPasa_KeyPress(KeyAscii As Integer)
     If KeyAscii = 13 Then chkAbona.SetFocus
 End Sub
-
 Private Sub cmdBuscar_Click()
     Dim fecha1, fecha2 As Date
-    
     '''aplico formato a las variables de fecha para la consulta sql
     fecha1 = Format(dtpDesde.Value, "mm,dd,yyyy")
     fecha2 = Format(dtpHasta.Value, "mm,dd,yyyy")
-    
     '''realiza busqueda dependiendo de los parametros escogidos
     With rsMarcas
         If .State = 1 Then .Close
@@ -506,15 +501,12 @@ Private Sub cmdBuscar_Click()
             .Open "SELECT codalumno as [Codigo],fechacompromiso as [Compromiso],LPA, Fechagestion as [Gestion] FROM marcas WHERE fechacompromiso BETWEEN #" & fecha1 & "# AND #" & fecha2 & "#", Cn, adOpenDynamic, adLockPessimistic
         End If
     End With
-
     Set grilla.DataSource = rsMarcas
         formatoGrilla
 End Sub
-
 Private Sub cmdCerrar_Click()
     Unload Me
 End Sub
-
 Private Sub cmdCuotas_Click()
     If Label6.Caption = "" Then
         MsgBox "Primero debe Elegir un Alumno", vbOKOnly + vbInformation, "Marcas"
@@ -525,13 +517,11 @@ Private Sub cmdCuotas_Click()
         Me.Enabled = False
     End If
 End Sub
-
 Private Sub cmdDatos_Click()
     If Label6.Caption = "" Then
         MsgBox "Primero debe Elegir un Alumno", vbOKOnly + vbInformation, "Marcas": Exit Sub
     Else
         frmVerificaciones.Label20.Caption = Me.Name
-
         Verificaciones
         frmVerificaciones.Show
         CodAlumno = grilla.Columns(0).Text
@@ -546,7 +536,6 @@ Private Sub cmdDatos_Click()
             frmVerificaciones.txtCP.Text = !cp
             frmVerificaciones.dtcLocalidad.Text = !localidad
             frmVerificaciones.txtNacionalidad.Text = !nacionalidad
-            
             If Month(!fechanac) < Month(Date) Then
                 frmVerificaciones.txtEdad.Text = DateDiff("yyyy", !fechanac, Date)
             ElseIf Day(!fechanac) <= Day(Date) And Month(!fechanac) = Month(Date) Then
@@ -556,8 +545,6 @@ Private Sub cmdDatos_Click()
             Else
                 frmVerificaciones.txtEdad.Text = DateDiff("yyyy", !fechanac, Date) - 1
             End If
-
-            
             frmVerificaciones.dtpFechaNacimiento.Value = !fechanac
             frmVerificaciones.dtcCapacitacion.Text = !capac
             frmVerificaciones.dtcAsistente.Text = !Asistente
@@ -586,17 +573,14 @@ Private Sub cmdDatos_Click()
                 frmVerificaciones.chkExamenes.Value = 1
             End If
         End With
-        
         If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 1 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "0000#")
         If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 2 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "000##")
         If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 3 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "00###")
         If Trim(Len(frmVerificaciones.lblCodAlumno.Caption)) = 4 Then frmVerificaciones.lblCodAlumno.Caption = Format(frmVerificaciones.lblCodAlumno.Caption, "0####")
     End If
-    
     Me.Enabled = False
     BotonMarcar = 2
 End Sub
-
 Private Sub cmdMarcar_Click()
     If Label6.Caption = "" Then
         MsgBox "Primero debe Elegir un Alumno", vbOKOnly + vbInformation, "Marcas"
@@ -607,7 +591,6 @@ Private Sub cmdMarcar_Click()
         Me.Enabled = False
     End If
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     Marcar
@@ -620,11 +603,9 @@ Private Sub Form_Load()
     Adodc.ConnectionString = DbCon
     Label6.Caption = ""
 End Sub
-
 Private Sub grilla_Click()
     Label6.Caption = grilla.Columns(0).Text
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 3 Step 1

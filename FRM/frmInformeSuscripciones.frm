@@ -337,40 +337,31 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
     Dim fecha1 As Date
     Dim fecha2 As Date
-
 Private Sub cmdBuscar_Click()
-
     fecha1 = dtpDesde.Value
     fecha2 = dtpHasta.Value
     fecha1 = Format(fecha1, "mm/dd/yyyy")
     fecha2 = Format(fecha2, "mm/dd/yyyy")
-    
     With rsInformeSuscripciones
         If .State = 1 Then .Close
         .Open "SELECT COUNT(*) AS Suscripciones,SUM(verificado) AS Verificados, SUM(TotalCurso) AS Monto FROM informesuscripciones WHERE fechaS BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# ", Cn, adOpenDynamic, adLockPessimistic
         lblSuscriptos.Caption = !Suscripciones
- 
         If .RecordCount = 1 And lblSuscriptos.Caption = 0 Then lblMontoTotal.Caption = 0: lblVerificados.Caption = 0: Exit Sub
         lblMontoTotal.Caption = FormatCurrency(!monto)
         lblVerificados.Caption = !verificados
     End With
-
     With rsInformeSuscripciones
         If .State = 1 Then .Close
         .Open "SELECT Asistente, COUNT(*) as S,sum(Verificado) as V,SUM(TotalCurso) AS Monto FROM informesuscripciones WHERE fechaS BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# GROUP BY asistente", Cn, adOpenDynamic, adLockPessimistic
     End With
-        
     Set grilla.DataSource = rsInformeSuscripciones
     formatoGrilla
-
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     dtpDesde.Value = Date
     dtpHasta.Value = Date
 End Sub
-
 Sub formatoGrilla()
     grilla.Columns(0).Width = 3200
     grilla.Columns(1).Width = 300
@@ -378,7 +369,6 @@ Sub formatoGrilla()
     grilla.Columns(3).Width = 1000
     grilla.Columns(3).NumberFormat = "$ #####"
 End Sub
-
 Private Sub grilla_DblClick()
     With rsAnalisisInforme
         If .State = 1 Then .Close
@@ -389,6 +379,4 @@ Private Sub grilla_DblClick()
     End With
     frmAnalisisInforme.lblOrigen.Caption = "suscripciones"
     Me.Enabled = False
-
 End Sub
-

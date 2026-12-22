@@ -568,7 +568,6 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Dim fecha As Date
-
 Private Sub cmdAgregar_Click()
 On Error GoTo LineaError
     '''guarda la modificacion al libro de aula
@@ -598,16 +597,12 @@ On Error GoTo LineaError
                 .Open "SELECT numClase as [N°],Fecha,Tema FROM librodeaula WHERE codalumno=" & CodAlumno & " ORDER BY NumClase", Cn, adOpenDynamic, adLockPessimistic
         End With
     End If
-    
     '''muestra grilla actualizada
     Set grilla.DataSource = rsLibro
         formatoGrilla
-    
     botones True, False
-    
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdEliminar_Click()
     On Error GoTo LineaError
     If txtTema.Text = "" Then MsgBox "Primero debe elegir una clase", vbCritical + vbOKOnly, "Libro de Aula": Exit Sub
@@ -621,16 +616,13 @@ Private Sub cmdEliminar_Click()
         .Close
         .Open "SELECT numClase as [N°],Fecha,Tema FROM librodeaula WHERE codalumno=" & CodAlumno & " ORDER BY NumClase", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     Set grilla.DataSource = rsLibro
     formatoGrilla
     txtNumClase.Text = ""
     txtTema.Text = ""
     botones True, False
-
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdImprimir_Click()
     Set dtrLibro.DataSource = rsLibro
     dtrLibro.Sections("Seccion4").Controls("lbldesde").Caption = lblfecha.Caption
@@ -640,26 +632,21 @@ Private Sub cmdImprimir_Click()
     dtrLibro.Show
     dtrLibro.Caption = "Libro de Aula del alumno " & lblAlumno.Caption
     Me.Enabled = False
-
 End Sub
-
 Private Sub cmdModificar_Click()
     If txtTema.Text = "" Then MsgBox "Primero debe elegir una clase", vbCritical + vbOKOnly, "Libro de Aula": Exit Sub
     ModiLibro = True
     botones False, True
 End Sub
-
 Private Sub cmdNuevo_Click()
     botones False, True
     txtTema.Text = ""
     txtNumClase.SetFocus
     ModiLibro = False
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     If lblFormulario.Caption = "Libros de Aula de las Reservas" Then
         frmLibroOperador.Enabled = True
@@ -667,7 +654,6 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
         frmLibroArmado.Enabled = True
     End If
 End Sub
-
 Private Sub botones(estado1 As Boolean, estado2 As Boolean)
     cmdNuevo.Enabled = estado1
     cmdModificar.Enabled = estado1
@@ -676,7 +662,6 @@ Private Sub botones(estado1 As Boolean, estado2 As Boolean)
     txtTema.Enabled = estado2
     txtNumClase.Enabled = estado2
 End Sub
-
 Private Sub grilla_Click()
     botones True, False
     On Error GoTo LineaError
@@ -685,7 +670,6 @@ Private Sub grilla_Click()
     Label10.Caption = grilla.Columns(1).Text
 LineaError: ErrCode Err
 End Sub
-
 Sub formatoGrilla()
 On Error GoTo LineaError
     Dim w As Integer

@@ -200,10 +200,8 @@ Attribute VB_Exposed = False
 Private Sub cmdAplicar_Click()
     On Error GoTo LineaError
     Dim DeudaTotal As Currency
-    
     If txtNroCuota.Text = "" Then MsgBox "Debe Ingresar desde que cuota se modifica el plan de pago", vbOKOnly + vbInformation, "Plan de Pago": txtNroCuota.SetFocus: Exit Sub
     If txtMonto.Text = "" Then MsgBox "Debe Ingresar un monto", vbOKOnly + vbInformation, "Plan de Pago": txtMonto.SetFocus: Exit Sub
-      
     '''actualiza los datos
     With rsAnalisisDeCuenta
         If .State = 1 Then .Close
@@ -224,7 +222,6 @@ Private Sub cmdAplicar_Click()
             End If
         Loop
     End With
-    
     ''' muestra en ventana Analisis de cuotas la info actualizada y cierra
     AnalisisDeCuota
     With frmAnalisisDeCuotas
@@ -232,20 +229,15 @@ Private Sub cmdAplicar_Click()
         .formatoGrilla
     End With
     Unload Me
-    
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdCancelar_Click()
     Unload Me
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     DTPFecha.Value = Date
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmAnalisisDeCuotas.Enabled = True
 End Sub
-

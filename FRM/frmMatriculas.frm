@@ -355,19 +355,15 @@ Attribute VB_Exposed = False
 Dim ActualizarMatriculas As Boolean
     Dim desde As Date
     Dim hasta As Date
-
 Private Sub cmbBuscar_Click()
-    
     desde = Format(dtpDesde.Value, "mm/dd/yyyy")
     hasta = Format(dtpHasta.Value, "mm/dd/yyyy")
-    
     With rsMatriculas
         If ActualizarMatriculas = True Then
             If .State = 1 Then .UpdateBatch: .Close: ActualizarMatriculas = False
         Else
             If .State = 1 Then .Close: ActualizarMatriculas = False
         End If
-
         .Open "SELECT sum(matriculas.totalMatricula) as [Matricula],sum(Abonado) as [Abono], sum(Debe) as [Debe] FROM matriculas,suscripciones WHERE matriculas.id=suscripciones.id AND fechasus BETWEEN #" & desde & "# AND #" & hasta & "#", Cn, adOpenDynamic, adLockPessimistic
         lblTotalMatricula.Caption = FormatCurrency(!matricula)
         lblTotalAbonado.Caption = FormatCurrency(!Abono)
@@ -378,14 +374,11 @@ Private Sub cmbBuscar_Click()
     End With
     formatoGrilla
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     dtpDesde.Value = Date
     dtpHasta.Value = Date
-    
 End Sub
-
 Private Sub grilla_KeyPress(KeyAscii As Integer)
     If grilla.Col = 0 Then KeyAscii = 0: Exit Sub
     ActualizarMatriculas = True
@@ -395,7 +388,6 @@ Private Sub grilla_KeyPress(KeyAscii As Integer)
         grilla.Columns(3).Text = grilla.Columns(1).Text - grilla.Columns(2).Text
     End If
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 6

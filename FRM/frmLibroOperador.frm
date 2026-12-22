@@ -285,7 +285,6 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Dim fecha As Date
-
 Private Sub cmdAsistencia_Click()
     On Error GoTo LineaError
     ''' graba el presente
@@ -302,31 +301,25 @@ Private Sub cmdAsistencia_Click()
         formatoGrilla
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdBuscar_Click()
     '''control de error si no eligio hora de reserva
     If cmbHora.Text = "" Then MsgBox "Primero debe elegir un horario de turno", vbOKOnly + vbCritical, "Libro de Aula de las Reservas": cmbHora.SetFocus: Exit Sub
-    
     ''' asigna formato fecha a la variable para la busqueda
     fecha = Format(DTPFecha.Value, "mm/dd/yyyy")
-    
     '''consulta de reservas
     With rsReservas
         If .State = 1 Then .Close
         .Open "SELECT codalumno as Codigo,nya as [Apellido y Nombre], pa as [P / A] FROM Reservas WHERE fecha=#" & fecha & "# AND hora='" & cmbHora.Text & "' ORDER BY nya", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     '''muestra consulta en grilla
     Set grilla.DataSource = rsReservas
     formatoGrilla
     cmdAsistencia.Enabled = False
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     DTPFecha.Value = Date
 End Sub
-
 Private Sub grilla_Click()
     txtAsistencia.Enabled = True
     txtAsistencia.Text = grilla.Columns(2).Text
@@ -335,13 +328,10 @@ Private Sub grilla_Click()
     cmdAsistencia.Enabled = True
     lblAsistencia.Visible = True
 End Sub
-
 Private Sub grilla_DblClick()
     frmLibro.Show
     frmLibro.lblFormulario.Caption = Me.Caption
-    
     CodAlumno = frmLibroOperador.grilla.Columns(0).Text
- 
     With rsVerificaciones
         If .State = 1 Then .Close
         .Open "SELECT  nya, FechaVerif,cuotas ,capac FROM verificaciones WHERE codalumno=" & CodAlumno, Cn, adOpenDynamic, adLockPessimistic
@@ -351,23 +341,18 @@ Private Sub grilla_DblClick()
         frmLibro.lblDuracion.Caption = !cuotas & " Meses"
         frmLibro.lblCapacitacion.Caption = !capac
     End With
-
     With rsLibro
         If .State = 1 Then .Close
         .Open "SELECT numClase as [N°],Fecha,Tema FROM librodeaula WHERE codalumno=" & CodAlumno & " ORDER BY NumClase", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     Set frmLibro.grilla.DataSource = rsLibro
         frmLibro.formatoGrilla
     Me.Enabled = False
     Exit Sub
-
 End Sub
-
 Private Sub txtAsistencia_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 2
