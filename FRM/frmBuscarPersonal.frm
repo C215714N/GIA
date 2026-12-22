@@ -246,9 +246,9 @@ Private Sub Form_Load()
     Adodc.CursorType = adOpenStatic
     Adodc.LockType = adLockReadOnly
     Adodc.CacheSize = 100
-    Adodc.RecordSource = ""
+    Adodc.RecordSource = "SELECT TOP 0 nya as [Apellido y Nombres], Direccion, Localidad, Telcasa as [Telefono Casa], telcel as Celular, Cargo FROM personal WHERE 1=0"
     Adodc.Refresh
-    Set grilla.DataSource = Nothing
+    Set grilla.DataSource = Adodc
     formatoGrilla
 End Sub
 Private Sub cmdAceptar_Click()
@@ -281,9 +281,9 @@ End Sub
 Private Sub txtBuscar_Change()
     If txtBuscar.Text = "" Then
         cmdAceptar.Enabled = False
-        Adodc.RecordSource = ""
-        Adodc.Refresh
-        Set grilla.DataSource = Nothing
+        Adodc.RecordSource = "SELECT TOP 0 nya as [Apellido y Nombres], Direccion, Localidad, Telcasa as [Telefono Casa], telcel as Celular, Cargo FROM personal WHERE 1=0"
+    Adodc.Refresh
+    Set grilla.DataSource = Adodc
     Else
         cmdAceptar.Enabled = True
         If Len(Trim(txtBuscar.Text)) >= 2 Then
