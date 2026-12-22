@@ -232,8 +232,13 @@ Private Sub Form_Load()
     Centrar Me
     Dim busca As String
     Verificaciones
-    Adodc.CursorLocation = adUseClient
-    Adodc.ConnectionString = DbCon
+    With Adodc
+        .ConnectionString = DbCon
+        .CursorLocation = adUseClient      ' cursor de cliente: estable para busquedas
+        .CursorType = adOpenStatic         ' estatico: no bloquea registros
+        .LockType = adLockReadOnly         ' solo lectura
+        .CacheSize = 100
+    End With
 End Sub
 Private Sub cmdAceptar_Click()
     On Error GoTo LineaError:
@@ -265,10 +270,20 @@ Private Sub txtBuscar_Change()
 End Sub
 
 Sub BuscarAlumno()
-    busca = UCase(Trim(txtBuscar.Text)) & "%"
-    Adodc.RecordSource = "SELECT  codalumno as [Cod], nya as [Alumno], tipodoc as [Tipo],DNI as [N°], capac as [Capacitacion] FROM verificaciones WHERE codAlumno LIKE '" & busca & "' OR dni  LIKE '" & busca & "' OR nya  LIKE '" & busca & "' ORDER BY codalumno DESC, nya, dni"
+    Dim txt As String
+    txt = UCase(Trim(txtBuscar.Text))
+    If Len(txt) < 2 Then
+        Adodc.RecordSource = ""
+        Adodc.Refresh
+        Set grilla.DataSource = Nothing
+        cmdAceptar.Enabled = False
+        Exit Sub
+    End If
+    busca = txt & "%"
+    Adodc.RecordSource = "SELECT TOP 200 codalumno as [Cod], nya as [Alumno], tipodoc as [Tipo], DNI as [Nro], capac as [Capacitacion] FROM verificaciones WHERE codAlumno LIKE '" & busca & "' OR dni LIKE '" & busca & "' OR nya LIKE '" & busca & "' ORDER BY codalumno DESC, nya, dni"
     Adodc.Refresh
     Set grilla.DataSource = Adodc
+    cmdAceptar.Enabled = (Adodc.Recordset.RecordCount > 0)
     formatoGrilla
 End Sub
 
