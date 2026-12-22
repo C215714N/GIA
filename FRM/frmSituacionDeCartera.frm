@@ -492,7 +492,6 @@ Attribute VB_Exposed = False
     Dim resto As Currency
     Dim totalcobrado As Currency
     Dim deuda As Currency
-
 Private Sub Form_Load()
     Centrar Me
     alumnos = 0
@@ -502,11 +501,9 @@ Private Sub Form_Load()
     resto = 0
     DTPFecha.Value = Date
 End Sub
-
 Private Sub DTPFecha_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
-
 Private Sub cmdBuscar_Click()
     If DTPFecha.Value = Date Then
         alumnos = 0
@@ -533,7 +530,6 @@ Private Sub cmdBuscar_Click()
             txtCobrado.Text = totalcobrado
             txtResto.Text = FormatCurrency(resto)
             txtPorcentaje.Text = FormatCurrency(txtCobranza.Text) * 100 / FormatCurrency(txtDeuda.Text) & "%"
-            
             If txtPorcentaje.Text = "100%" Then
                 txtPorcentaje.Text = "100%"
             Else
@@ -545,7 +541,6 @@ Private Sub cmdBuscar_Click()
             .Open "SELECT cantidadcuotas * 30 -30 as Dias, count(codalumno) as [Alumnos], sum(deuda) as Deuda, sum(cobrado) as [Cobranza], sum(pago) as [Cant], Round(sum(cobrado) * 100 / sum(deuda)) as [%], sum(deuda)-sum(cobrado) as [Resta] FROM marcas WHERE cantidadcuotas > 0 GROUP BY cantidadcuotas", Cn, adOpenDynamic, adLockPessimistic
         End With
         cmdAnalizar.Enabled = True
-        
     ''' Situacion de Carteria - ANTERIOR
         ElseIf DTPFecha.Value < Date Then
             With rsSituacionDeCartera
@@ -566,11 +561,9 @@ Private Sub cmdBuscar_Click()
         End With
         cmdAnalizar.Enabled = False
     End If
-    
     Set grilla.DataSource = rsSituacionDeCartera
     formatoGrilla
 End Sub
-
 Private Sub cmdAnalizar_Click()
     Situacion = grilla.Columns(0).Text
     Me.Enabled = False
@@ -578,7 +571,6 @@ Private Sub cmdAnalizar_Click()
     frmAnalisisSituacion.txtResta.Text = grilla.Columns(6).Text
     frmAnalisisSituacion.txtResta.Text = Format(frmAnalisisSituacion.txtResta.Text, "currency")
 End Sub
-
 Private Sub cmdInforme_Click()
     Set dtrSituacion.DataSource = rsSituacionDeCartera
     dtrSituacion.Show
@@ -591,11 +583,9 @@ Private Sub cmdInforme_Click()
     dtrSituacion.Sections("Seccion5").Controls("etiqueta15").Caption = txtResto.Text
     dtrSituacion.Sections("Seccion4").Controls("etiqueta25").Caption = DTPFecha.Value
 End Sub
-
 Private Sub cmdCerrar_Click()
     Unload Me
 End Sub
-
 Private Sub formatoGrilla()
     Dim N As Integer
     For N = 0 To 6 Step 1

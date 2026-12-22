@@ -265,16 +265,13 @@ Private Sub cmdGrabar_Click()
         Unload Me
     End With
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     dtpFechaRetiro.Value = Date
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmConsultaExamenes.Enabled = True
 End Sub
-
 Private Sub txtRetira_Change()
     If txtRetira.Text = "" Then
         cmdGrabar.Enabled = False

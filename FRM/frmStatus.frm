@@ -228,7 +228,6 @@ Private Sub cmdDetalles_Click()
     frmDetalleStatus.Show
     Me.Enabled = False
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     With rsStatus
@@ -236,12 +235,10 @@ Private Sub Form_Load()
         '''tabla alumnos del mes
         .Open "SELECT count(codalumno) FROM alumnosdelmes", Cn, adOpenDynamic, adLockPessimistic
         lblAlumnosDelMes.Caption = !expr1000
-        
         '''ultimo alumno en la cartera
         .Close
         .Open "SELECT max(codalumno) FROM marcas", Cn, adOpenDynamic, adLockPessimistic
         lblUltimoCartera.Caption = !expr1000
-        
         '''ultimo plan de pago
         .Close
         .Open "SELECT max(codalumno) FROM plandepago", Cn, adOpenDynamic, adLockPessimistic

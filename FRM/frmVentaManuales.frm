@@ -388,20 +388,16 @@ If keyAscii = 13 Then
     End With
 End If
 End Sub
-
 Private Sub cmbPago_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
-
 Private Sub cmdVender_Click()
     On Error GoTo LineaError
-    
     If cmbManual.Text = "" Then MsgBox "Elija manual", vbCritical, "Venta de Manuales": cmbManual.SetFocus: Exit Sub
     If txtStock.Text = "" Then MsgBox "Controle el stock del manual", vbCritical, "Venta de Manuales": cmbManual.SetFocus: Exit Sub
     If txtRecibo.Text = "" Then MsgBox "Ingrese numero de recibo", vbCritical, "Venta de Manuales": txtRecibo.SetFocus: Exit Sub
     If cmbPago.Text = "" Then MsgBox "Elija forma de pago", vbCritical, "Venta de Manuales": cmbPago.SetFocus: Exit Sub
     If Int(txtStock.Text) < 1 Then MsgBox "No hay manuales disponibles para vender", vbCritical, "Venta de Manuales": cmbManual.SetFocus: Exit Sub
-    
     Dim Cuenta
 '''CONTROL DE STOCK
     With rsManuales
@@ -411,7 +407,6 @@ Private Sub cmdVender_Click()
         !stock = !stock - 1
         .UpdateBatch
     End With
-    
 ''' CARGA MANUAL - TABLA VENTA DE MANUALES
     With rsVentaManuales
         .Close
@@ -426,7 +421,6 @@ Private Sub cmdVender_Click()
         .Open "SELECT Fecha, Manual FROM ventamanuales WHERE codalumno=" & Int(txtCodigo.Text) & " ORDER BY fecha", Cn, adOpenDynamic, adLockPessimistic
         Set grilla.DataSource = rsVentaManuales
     End With
-    
 ''' GESTION CONTABLE - ASIENTO
     With cmbManual
         If .Text = "Materiales 01" Or .Text = "Materiales 02" Or .Text = "Materiales 03" Or .Text = "Lazo" Then
@@ -435,7 +429,6 @@ Private Sub cmdVender_Click()
             Cuenta = "MANUALES"
         End If
     End With
-    
     With rsContabilidad
         If .State = 1 Then .Close
         .Open "SELECT * FROM contabilidad", Cn, adOpenDynamic, adLockPessimistic
@@ -454,7 +447,6 @@ Private Sub cmdVender_Click()
         .Requery
         .AddNew
         !fecha = Date
-        
         If cmbPago.Text = "Efectivo" Then
             !Cuenta = "CAJA ADMINISTRACION"
         ElseIf cmbPago.Text = "Descuento" Then
@@ -462,7 +454,6 @@ Private Sub cmdVender_Click()
         Else
             !Cuenta = "DEBITO TARJETA CREDITO"
         End If
-        
         !Detalle = txtAlumno.Text & " - Manual de " & cmbManual.Text
         !nrofactura = txtRecibo.Text
         !Debe = CSng(txtPrecio.Text) - CSng(TxtDescuento.Text)
@@ -472,7 +463,6 @@ Private Sub cmdVender_Click()
         !Haber = Null
         .Update
     End With
-    
 '''REESTABLECE LOS VALORES
     txtStock.Text = ""
     txtPrecio.Text = ""
@@ -481,18 +471,14 @@ Private Sub cmdVender_Click()
     formatoGrilla
 LineaError: ErrCode Err
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     formatoGrilla
 End Sub
-
-
 Private Sub txtCodigo_KeyPress(keyAscii As Integer)
     On Error GoTo LineaError
     If keyAscii = 13 Then
         If txtCodigo.Text = "" Then MsgBox "Ingrese el codigo del alumno", vbOKOnly, "GIA - Examenes": txtCodigo.SetFocus: Exit Sub
-      
         With rsVerificaciones
             If .State = 1 Then .Close
             .Open "SELECT nya,capac FROM verificaciones WHERE codalumno=" & Int(txtCodigo.Text), Cn, adOpenDynamic, adLockPessimistic
@@ -511,9 +497,7 @@ Private Sub txtCodigo_KeyPress(keyAscii As Integer)
     formatoGrilla
 LineaError: ErrCode Err
 End Sub
-
 Sub cargarManuales()
-
     If txtCurso.Text = "Operador de Pc" Then
         With cmbManual
             .AddItem ("Windows")
@@ -522,12 +506,10 @@ Sub cargarManuales()
             .AddItem ("Access")
             .AddItem ("Power Point")
         End With
-    
     ElseIf txtCurso.Text = "Redes Sociales" Then
         With cmbManual
             .AddItem ("Windows")
         End With
-    
     ElseIf txtCurso.Text = "Diseño Gráfico" Then
         With cmbManual
             .AddItem ("Windows")
@@ -535,7 +517,6 @@ Sub cargarManuales()
             .AddItem ("Photoshop")
             .AddItem ("Illustrator")
         End With
-    
     ElseIf txtCurso.Text = "Diseño Web" Or txtCurso.Text = "HTML" Or txtCurso.Text = "Diseño Web con HTML" Then
         With cmbManual
             .AddItem ("HTML y CSS")
@@ -563,32 +544,27 @@ Sub cargarManuales()
             .AddItem ("Git")
             .AddItem ("GitHub")
         End With
-        
     ElseIf txtCurso.Text = "Programación" Then
         With cmbManual
             .AddItem ("Programación")
         End With
-    
     ElseIf txtCurso.Text = "Programación + Access" Then
         With cmbManual
             .AddItem ("Access")
             .AddItem ("Programación")
         End With
-    
     ElseIf txtCurso.Text = "Técnico en aire acondicionado" Or txtCurso.Text = "Refrigeración" Then
         With cmbManual
             .AddItem ("Refrigeracion I")
             .AddItem ("Refrigeracion II")
             .AddItem ("Refrigeracion III")
         End With
-    
     ElseIf txtCurso.Text = "Electricidad domiciliaria" Or txtCurso.Text = "Electricidad Industrial" Then
         With cmbManual
             .AddItem ("Electricidad I")
             .AddItem ("Electricidad II")
             .AddItem ("Electricidad III")
         End With
-    
     ElseIf txtCurso.Text = "Auxiliar de Farmacia" Then
         With cmbManual
             .AddItem ("Farmacia")
@@ -596,7 +572,6 @@ Sub cargarManuales()
             .AddItem ("Covid")
             .AddItem ("Lazo")
         End With
-        
     ElseIf txtCurso.Text = "Extracc. Adm. Y Asist. Tec. Laborat." Then
         With cmbManual
             .AddItem ("Extraccionista")
@@ -608,7 +583,6 @@ Sub cargarManuales()
             .AddItem ("Materiales 03")
             .AddItem ("Lazo")
         End With
-        
     ElseIf txtCurso.Text = "Asistente en Enfermeria" Or txtCurso.Text = "Cuidador Domiciliario" Or txtCurso.Text = "Asistente en Enfermeria" Then
         With cmbManual
             .AddItem ("Cuidador Dom. I")
@@ -616,75 +590,61 @@ Sub cargarManuales()
             .AddItem ("Covid")
             .AddItem ("Lazo")
         End With
-    
     ElseIf txtCurso.Text = "Asistente Terapeutico" Then
         With cmbManual
             .AddItem ("Asistente Terapeutico")
         End With
-    
     ElseIf txtCurso.Text = "Emergencias Médicas" Or txtCurso.Text = "Emergencias Medicas Sanitarias" Or txtCurso.Text = "Emergencias Médicas Sanitarias" Then
         With cmbManual
             .AddItem ("Primeros Auxilios")
             .AddItem ("Covid")
         End With
-    
     ElseIf txtCurso.Text = "Mandatario Automotor" Then
         With cmbManual
             .AddItem ("Mandatario")
         End With
-    
     ElseIf txtCurso.Text = "Oficial Tornero" Then
         With cmbManual
             .AddItem ("Torneria")
         End With
-    
     ElseIf txtCurso.Text = "Tecnico en Reparacion de Lavarropas y Secarropas" Then
         With cmbManual
             .AddItem ("Lavarropas y Secarropas")
         End With
-    
     ElseIf txtCurso.Text = "Asistente en Cardiología" Then
         With cmbManual
             .AddItem ("Cardiologia")
         End With
-    
     ElseIf txtCurso.Text = "Alarmas y camaras de Seguridad" Then
         With cmbManual
             .AddItem ("Alarmas")
         End With
-    
     ElseIf txtCurso.Text = "Estetica del Automotor y Ploteo General" Then
         With cmbManual
             .AddItem ("Automotor y Ploteo")
         End With
-    
     ElseIf txtCurso.Text = "Inglés Nivel I" Or txtCurso.Text = "Inglés Nivel 1" Then
         With cmbManual
             .AddItem ("Inglés I")
         End With
-    
     ElseIf txtCurso.Text = "Inglés Nivel II" Or txtCurso.Text = "Inglés Nivel 2" Then
         With cmbManual
             .AddItem ("Inglés II")
         End With
-    
     ElseIf txtCurso.Text = "Inglés Nivel III" Or txtCurso.Text = "Inglés Nivel 3" Then
         With cmbManual
             .AddItem ("Inglés III")
         End With
-    
     ElseIf txtCurso.Text = "Masajista Profesional" Then
         With cmbManual
             .AddItem ("Masajes")
         End With
-        
     Else
         With cmbManual
             .AddItem ("Manual no Registrado")
         End With
     End If
 End Sub
-
 Sub formatoGrilla()
     For N = 0 To 1
         grilla.Columns(N).Width = 1150 + (N * 800)

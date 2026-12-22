@@ -162,20 +162,16 @@ Private Sub cmdBuscar_Click()
         If .State = 1 Then .Close
         .Open "SELECT sum(Deuda) FROM verificaciones as v,marcas as m WHERE m.codalumno=v.codalumno AND v.cuotas > 1 AND v.cuotas=m.cuota AND m.cantidadcuotas=1", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     lblDeudaTotal.Caption = Format(rsUltimasCuotas!expr1000, "currency")
-       
     ''' consulta ultimas cuotas dentro de un periodo determinado
     With rsUltimasCuotas
         If .State = 1 Then .Close
         .Open "SELECT m.codalumno as Codigo, v.nya as Alumno,m.deuda as Deuda FROM verificaciones as v,marcas as m WHERE m.codalumno=v.codalumno AND v.cuotas > 1 AND v.cuotas=m.cuota AND m.cantidadcuotas=1 ORDER BY m.codalumno", Cn, adOpenDynamic, adLockPessimistic
     End With
-       
     '''carga consulta en la grilla
     Set grilla.DataSource = rsUltimasCuotas
     formatoGrilla
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 2 Step 1
@@ -191,7 +187,6 @@ Sub formatoGrilla()
     grilla.Columns(N).Width = w
     Next
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
 End Sub

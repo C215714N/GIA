@@ -287,7 +287,6 @@ On Error GoTo LineaError
     If dtcAsistente.Text = "" Then MsgBox "Elija el Asesor Educativo", vbCritical, "Viaticos": dtcAsistente.SetFocus: Exit Sub
     If txtMonto.Text = "" Then MsgBox "Agregue el monto del Viatico", vbCritical, "Viaticos": txtMonto.SetFocus: Exit Sub
     If optMonto(0).Value = False And optMonto(1).Value = False Then MsgBox "Elija si el Asesor Educativo lleva o rinde el dinero", vbCritical, "Viaticos": optMonto(0).SetFocus: Exit Sub
-    
     With rsViaticos
         If .State = 1 Then .Close
         .Open "SELECT * FROM viaticos", Cn, adOpenDynamic, adLockPessimistic
@@ -295,13 +294,11 @@ On Error GoTo LineaError
         .AddNew
         !fecha = DTPFecha.Value
         !asesor = dtcAsistente.Text
-        
         If optMonto(0).Value = True Then
             !monto = CSng(txtMonto.Text)
         Else
             !monto = CSng(txtMonto.Text) * -1
         End If
-        
         .Update
         .Close
         .Open "SELECT sum(monto) FROM viaticos WHERE asesor='" & dtcAsistente.Text & "'", Cn, adOpenDynamic, adLockPessimistic
@@ -309,13 +306,10 @@ On Error GoTo LineaError
         .Close
         .Open "SELECT Fecha,Monto FROM viaticos WHERE asesor='" & dtcAsistente.Text & "' ORDER BY fecha desc,id desc", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     Set grilla.DataSource = rsViaticos
     txtMonto.Text = ""
-
 LineaError: ErrCode Err
 End Sub
-
 Private Sub dtcAsistente_Change()
     With rsViaticos
         If .State = 1 Then .Close
@@ -326,21 +320,16 @@ Private Sub dtcAsistente_Change()
     End With
     Set grilla.DataSource = rsViaticos
     formatoGrilla
-    
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     DTPFecha.Value = Date
     Asistente
-    
     Set dtcAsistente.RowSource = rsPersonal
     dtcAsistente.BoundColumn = "Personal"
     dtcAsistente.ListField = "Personal"
-    
     formatoGrilla
 End Sub
-
 Sub formatoGrilla()
     For N = 0 To 1 Step 1
         grilla.Columns(N).Width = 1150 - (N * 250)

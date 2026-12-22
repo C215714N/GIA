@@ -1212,20 +1212,16 @@ Private Sub cmdBuscar_Click()
     Me.Enabled = False
     Analisis = False
 End Sub
-
 Private Sub cmdCancelar_Click()
     HabilitarBotones True, False
     HabilitarCuadros True, False
     Limpiar
 End Sub
-
 Private Sub cmdCerrar_Click()
     Unload Me
 End Sub
-
 Private Sub cmdGrabar_Click()
     Dim codigo As Long
-    
     If txtNya.Text = "" Then MsgBox "Debe ingresar un Nombre de Alumno", vbOKOnly + vbInformation, "Suscripciones": txtNya.SetFocus: Exit Sub
     If cmbTipoDoc.Text = "" Then MsgBox "Debe ingresar un Tipo de Documento", vbOKOnly + vbInformation, "Suscripciones": cmbTipoDoc.SetFocus: Exit Sub
     If txtDocumento.Text = "" Then MsgBox "Debe ingresar un Numero de Documento", vbOKOnly + vbInformation, "Suscripciones": txtDocumento.SetFocus: Exit Sub
@@ -1241,7 +1237,6 @@ Private Sub cmdGrabar_Click()
     If txtTotalCurso.Text = "" Or txtTotalCurso.Text = "0" Then MsgBox "Debe ingresar el Precio del Curso." & vbNewLine & "El mismo debe ser superior a Cero", vbOKOnly + vbInformation, "Suscripciones": txtTotalCurso.SetFocus: Exit Sub
     If txtTotalCuotas.Text = "" Or txtTotalCuotas.Text = "0" Then MsgBox "Debe ingresar la Cantidad de Cuotas." & vbNewLine & "La misma debe ser superior a Cero", vbOKOnly + vbInformation, "Suscripciones": txtTotalCuotas.SetFocus: Exit Sub
     If txtGastoAdm.Text = "" Then MsgBox "Debe ingresar el Gasto Administrativo", vbOKOnly + vbInformation, "Suscripciones": txtGastoAdm.SetFocus: Exit Sub
-
     If Modi = False Then
         With rsControl
             .Find "ID=1"
@@ -1251,7 +1246,6 @@ Private Sub cmdGrabar_Click()
             .UpdateBatch
             .Requery
         End With
-        
         With rsVerificaciones
             .Requery
             .AddNew
@@ -1295,7 +1289,6 @@ Private Sub cmdGrabar_Click()
             .Update
             .Requery
         End With
-       
        With rsInformeSuscripciones
             If .State = 1 Then .Close
             .Open "SELECT * FROM informesuscripciones WHERE curso='" & dtcCapacitacion.Text & "' AND asistente='" & dtcAsistente.Text & "' AND totalcurso=" & txtTotalCurso.Text & " AND verificado=0", Cn, adOpenDynamic, adLockPessimistic
@@ -1339,7 +1332,6 @@ Private Sub cmdGrabar_Click()
             !dchoexamen = chkExamenes.Value
             .UpdateBatch
             .Requery
-            
             '''actualiza nombre en tabla de plan de pago
             With rsAnalisisDeCuenta
                 If .State = 1 Then .Close
@@ -1352,19 +1344,15 @@ Private Sub cmdGrabar_Click()
             End With
         End With
     End If
-
 continuar:
     If Trim(Len(lblCodAlumno.Caption)) = 1 Then lblCodAlumno.Caption = Format(lblCodAlumno.Caption, "0000#")
     If Trim(Len(lblCodAlumno.Caption)) = 2 Then lblCodAlumno.Caption = Format(lblCodAlumno.Caption, "000##")
     If Trim(Len(lblCodAlumno.Caption)) = 3 Then lblCodAlumno.Caption = Format(lblCodAlumno.Caption, "00###")
     If Trim(Len(lblCodAlumno.Caption)) = 4 Then lblCodAlumno.Caption = Format(lblCodAlumno.Caption, "0####")
-
     HabilitarBotones True, False
     HabilitarCuadros True, False
-    
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdModificar_Click()
     If lblCodAlumno.Caption = "" Then
         MsgBox "Primero debe Buscar a un Alumno Verificado", vbInformation + vbOKOnly, "Gestion Integral del Alumno"
@@ -1373,14 +1361,12 @@ Private Sub cmdModificar_Click()
         HabilitarBotones False, True
         txtNya.SetFocus
         Modi = True
-        
         If Usuario = "ADM" Or Usuario = "adm" Then
             dtcAsistente.Enabled = False
             Else: dtcAsistente.Enabled = True
         End If
     End If
 End Sub
-
 Private Sub cmdPlanDePago_Click()
     If lblCodAlumno.Caption = "" Then
         MsgBox "Primero debe Buscar un Alumno", vbOKOnly + vbInformation, "Verificaciones"
@@ -1404,7 +1390,6 @@ Private Sub cmdPlanDePago_Click()
         End With
     End If
 End Sub
-
 Private Sub cmdVerificar_Click()
     frmBuscarSuscripcion.Show
     Verificar = True
@@ -1426,7 +1411,6 @@ Private Sub dtcLocalidad_KeyPress(keyAscii As Integer)
         End With
     End If
 End Sub
-
 Private Sub dtpFechaNacimiento_Change()
     If (Month(dtpFechaNacimiento.Value) < Month(Date)) Or (Day(dtpFechaNacimiento.Value) <= Day(Date) And Month(dtpFechaNacimiento.Value) = Month(Date)) Then
         txtEdad.Text = DateDiff("yyyy", dtpFechaNacimiento.Value, Date)
@@ -1434,7 +1418,6 @@ Private Sub dtpFechaNacimiento_Change()
         txtEdad.Text = DateDiff("yyyy", dtpFechaNacimiento.Value, Date) - 1
     End If
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     Verificaciones
@@ -1442,42 +1425,34 @@ Private Sub Form_Load()
     Control
     Capacitaciones
     Asistente
-    
     Set dtcLocalidad.RowSource = rsLocalidades
     dtcLocalidad.BoundColumn = "localidad"
     dtcLocalidad.ListField = "localidad"
-    
     Set dtcCapacitacion.RowSource = rsCapacitaciones
     dtcCapacitacion.BoundColumn = "capacitacion"
     dtcCapacitacion.ListField = "capacitacion"
-    
     Set dtcAsistente.RowSource = rsPersonal
     dtcAsistente.BoundColumn = "Personal"
     dtcAsistente.ListField = "Personal"
-    
     HabilitarBotones True, False
     HabilitarCuadros True, False
     Limpiar
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     If Label20.Caption = "frmCuotasXFecha" Then
         frmCuotasXFecha.Enabled = True
     ElseIf Label20.Caption = "frmAnalisisDeCuotas" Then
         frmAnalisisDeCuotas.Enabled = True
-        
         '''refresca datos en Analisis de cuotas
         AnalisisDeCuota
         Set frmAnalisisDeCuotas.grilla1.DataSource = rsAnalisisDeCuenta
         frmAnalisisDeCuotas.formatoGrilla
-
     ElseIf Label20.Caption = "frmAnalisisSituacion" Then
         frmAnalisisSituacion.Enabled = True
     ElseIf Label20.Caption = "frmMarcas" Then
         frmMarcas.Enabled = True
     End If
 End Sub
-
 Sub HabilitarBotones(estado1 As Boolean, estado2 As Boolean)
     cmdVerificar.Enabled = estado1
     cmdModificar.Enabled = estado1
@@ -1487,7 +1462,6 @@ Sub HabilitarBotones(estado1 As Boolean, estado2 As Boolean)
     cmdCerrar.Enabled = estado1
     cmdPlanDePago.Enabled = estado1
 End Sub
-
 Sub HabilitarCuadros(estado1 As Boolean, estado2 As Boolean)
     txtNya.Locked = estado1
     cmbTipoDoc.Locked = estado1
@@ -1517,14 +1491,12 @@ Sub HabilitarCuadros(estado1 As Boolean, estado2 As Boolean)
     chkManuales.Enabled = estado2
     chkExamenes.Enabled = estado2
 End Sub
-
 Sub Limpiar()
     lblCodAlumno.Caption = ""
     txtNya.Text = ""
     txtDireccion.Text = ""
     txtEdad.Text = ""
     txtCP.Text = ""
-    
     txtNacionalidad.Text = ""
     txtPT1.Text = ""
     txtPT2.Text = ""
@@ -1544,7 +1516,6 @@ Sub Limpiar()
     chkManuales.Value = 0
     chkExamenes.Value = 0
 End Sub
-
 Private Sub txtCP_KeyPress(keyAscii As Integer)
         continue keyAscii
 End Sub
