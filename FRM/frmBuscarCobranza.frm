@@ -231,14 +231,15 @@ Attribute VB_Exposed = False
 Private Sub Form_Load()
     Centrar Me
     Dim busca As String
-    Verificaciones
-    With Adodc
-        .ConnectionString = DbCon
-        .CursorLocation = adUseClient      ' cursor de cliente: estable para busquedas
-        .CursorType = adOpenStatic         ' estatico: no bloquea registros
-        .LockType = adLockReadOnly         ' solo lectura
-        .CacheSize = 100
-    End With
+    Adodc.CursorLocation = adUseClient
+    Adodc.ConnectionString = DbCon
+    Adodc.CursorType = adOpenStatic
+    Adodc.LockType = adLockReadOnly
+    Adodc.CacheSize = 100
+    Adodc.RecordSource = "SELECT TOP 0 codalumno as [Cod], nya as [Alumno], tipodoc as [Tipo], DNI as [Nro], capac as [Capacitacion] FROM verificaciones WHERE 1=0"
+    Adodc.Refresh
+    Set grilla.DataSource = Adodc
+    formatoGrilla
 End Sub
 Private Sub cmdAceptar_Click()
     On Error GoTo LineaError:
@@ -273,9 +274,9 @@ Sub BuscarAlumno()
     Dim txt As String
     txt = UCase(Trim(txtBuscar.Text))
     If Len(txt) < 2 Then
-        Adodc.RecordSource = ""
-        Adodc.Refresh
-        Set grilla.DataSource = Nothing
+        Adodc.RecordSource = "SELECT TOP 0 codalumno as [Cod], nya as [Alumno], tipodoc as [Tipo], DNI as [Nro], capac as [Capacitacion] FROM verificaciones WHERE 1=0"
+    Adodc.Refresh
+    Set grilla.DataSource = Adodc
         cmdAceptar.Enabled = False
         Exit Sub
     End If
