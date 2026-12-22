@@ -155,6 +155,24 @@ Sub Centrar(frm As Form)
     frm.Left = (MDI.Width - frm.Width) \ 2
 End Sub
 
+'================================================================================
+' OPTIMIZACION: crea indices en las tablas mas grandes para acelerar consultas.
+' Ejecutar UNA sola vez (por ejemplo desde un boton de utilidad o la ventana
+' de depuracion) sobre la base de datos productiva.
+'================================================================================
+Public Sub CrearIndices()
+    Dim sql As String
+    On Error Resume Next ' se ignora "ya existe" si se vuelve a ejecutar
+    With Cn
+        sql = "CREATE INDEX IX_Contabilidad_Cuenta_Fecha ON Contabilidad (Cuenta, Fecha);": .Execute sql
+        sql = "CREATE INDEX IX_Contabilidad_Fecha        ON Contabilidad (Fecha);":          .Execute sql
+        sql = "CREATE INDEX IX_Contabilidad_Cuenta       ON Contabilidad (Cuenta);":         .Execute sql
+        sql = "CREATE INDEX IX_Cuentas_Cuenta            ON Cuentas (Cuenta);":              .Execute sql
+    End With
+    On Error GoTo 0
+    MsgBox "Indices creados/verificados en Contabilidad y Cuentas.", vbInformation, "Optimizacion de consultas"
+End Sub
+
 Sub continue(keyAscii As Integer)
     If keyAscii = 13 Then SendKeys "{TAB}"
 End Sub
