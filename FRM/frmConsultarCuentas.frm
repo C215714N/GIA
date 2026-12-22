@@ -447,8 +447,8 @@ Private Sub Form_Load()
     dtpHasta.Value = Date
     With Adodc
         .ConnectionString = DbCon
-        .CursorLocation = adUseServer      ' cursor de servidor: no materializa todo en el cliente
-        .CursorType = adOpenForwardOnly    ' solo lectura hacia adelante (mas rapido)
+        .CursorLocation = adUseServer      ' cursor de servidor: no materializa toda la tabla
+        .CursorType = adOpenStatic         ' estatico: soporta GROUP BY y Refresh
         .LockType = adLockReadOnly         ' solo lectura
         .CacheSize = 100
     End With
@@ -465,11 +465,6 @@ Private Sub cmdBuscar_Click()
     ''' cambio formato de fecha a las variables (formato EE.UU. que entiende Jet/Access)
     fecha1 = Format(dtpDesde.Value, "mm/dd/yyyy")
     fecha2 = Format(dtpHasta.Value, "mm/dd/yyyy")
-
-    ''' Limpia grilla antes de recargar
-    Adodc.RecordSource = ""
-    Adodc.Refresh
-    Set grilla.DataSource = Nothing
 
     ''' consulta cuentas en las fechas y muestra en grilla
     If Clave = "cobranza" Then
