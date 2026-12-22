@@ -616,62 +616,68 @@ Sub cargarManuales()
             .AddItem ("Covid")
             .AddItem ("Lazo")
         End With
-        
+    
     ElseIf txtCurso.Text = "Asistente Terapeutico" Then
         With cmbManual
             .AddItem ("Asistente Terapeutico")
         End With
-        
+    
     ElseIf txtCurso.Text = "Emergencias Médicas" Or txtCurso.Text = "Emergencias Medicas Sanitarias" Or txtCurso.Text = "Emergencias Médicas Sanitarias" Then
         With cmbManual
             .AddItem ("Primeros Auxilios")
             .AddItem ("Covid")
         End With
-        
+    
     ElseIf txtCurso.Text = "Mandatario Automotor" Then
         With cmbManual
             .AddItem ("Mandatario")
         End With
-        
-        
+    
     ElseIf txtCurso.Text = "Oficial Tornero" Then
         With cmbManual
             .AddItem ("Torneria")
         End With
-        
+    
     ElseIf txtCurso.Text = "Tecnico en Reparacion de Lavarropas y Secarropas" Then
         With cmbManual
             .AddItem ("Lavarropas y Secarropas")
         End With
-
+    
     ElseIf txtCurso.Text = "Asistente en Cardiología" Then
         With cmbManual
             .AddItem ("Cardiologia")
         End With
-        
+    
     ElseIf txtCurso.Text = "Alarmas y camaras de Seguridad" Then
         With cmbManual
             .AddItem ("Alarmas")
         End With
-        
+    
     ElseIf txtCurso.Text = "Estetica del Automotor y Ploteo General" Then
         With cmbManual
             .AddItem ("Automotor y Ploteo")
         End With
-        
+    
     ElseIf txtCurso.Text = "Inglés Nivel I" Or txtCurso.Text = "Inglés Nivel 1" Then
         With cmbManual
             .AddItem ("Inglés I")
         End With
+    
     ElseIf txtCurso.Text = "Inglés Nivel II" Or txtCurso.Text = "Inglés Nivel 2" Then
         With cmbManual
             .AddItem ("Inglés II")
         End With
+    
     ElseIf txtCurso.Text = "Inglés Nivel III" Or txtCurso.Text = "Inglés Nivel 3" Then
         With cmbManual
             .AddItem ("Inglés III")
         End With
-
+    
+    ElseIf txtCurso.Text = "Masajista Profesional" Then
+        With cmbManual
+            .AddItem ("Masajes")
+        End With
+        
     Else
         With cmbManual
             .AddItem ("Manual no Registrado")
