@@ -112,10 +112,14 @@ Sub Historico()
     End With
 End Sub
 
-Sub Marcar(ByVal pCodAlumno As Long)
+Sub Marcar(Optional ByVal pCodAlumno As Long = -1)
     With rsMarcar
         If .State = 1 Then .Close
-        .Open "SELECT * FROM marcas WHERE codalumno=" & pCodAlumno & " ORDER BY codalumno", Cn, adOpenStatic, adLockReadOnly
+        If pCodAlumno >= 0 Then
+            .Open "SELECT * FROM marcas WHERE codalumno=" & pCodAlumno & " ORDER BY codalumno", Cn, adOpenStatic, adLockReadOnly
+        Else
+            .Open "SELECT * FROM marcas ORDER BY codalumno", Cn, adOpenStatic, adLockReadOnly
+        End If
         .MoveFirst
     End With
 End Sub
