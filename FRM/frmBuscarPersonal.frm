@@ -243,8 +243,12 @@ Private Sub Form_Load()
     Dim busca As String
     Adodc.CursorLocation = adUseClient
     Adodc.ConnectionString = DbCon
-    Adodc.RecordSource = "SELECT nya as [Apellido y Nombres],Direccion,Localidad, Telcasa as [Telefono Casa], telcel as Celular, Cargo FROM personal WHERE [nya] like '" & busca & "'"
-    Set grilla.DataSource = Adodc
+    Adodc.CursorType = adOpenStatic
+    Adodc.LockType = adLockReadOnly
+    Adodc.CacheSize = 100
+    Adodc.RecordSource = ""
+    Adodc.Refresh
+    Set grilla.DataSource = Nothing
     formatoGrilla
 End Sub
 Private Sub cmdAceptar_Click()
@@ -277,13 +281,18 @@ End Sub
 Private Sub txtBuscar_Change()
     If txtBuscar.Text = "" Then
         cmdAceptar.Enabled = False
+        Adodc.RecordSource = ""
+        Adodc.Refresh
+        Set grilla.DataSource = Nothing
     Else
         cmdAceptar.Enabled = True
+        If Len(Trim(txtBuscar.Text)) >= 2 Then
+            busca = UCase(Trim(txtBuscar.Text)) & "%"
+            Adodc.RecordSource = "SELECT TOP 200 nya as [Apellido y Nombres], Direccion, Localidad, Telcasa as [Telefono Casa], telcel as Celular, Cargo FROM personal WHERE [nya] LIKE '" & busca & "'"
+            Adodc.Refresh
+            Set grilla.DataSource = Adodc
+        End If
     End If
-    busca = UCase(Trim(txtBuscar.Text)) & "%"
-    Adodc.RecordSource = "SELECT nya as [Apellido y Nombres],Direccion,Localidad, Telcasa as [Telefono Casa], telcel as Celular, Cargo FROM personal WHERE [nya] like '" & busca & "'"
-    
-    Adodc.Refresh
     formatoGrilla
 End Sub
 
