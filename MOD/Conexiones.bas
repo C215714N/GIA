@@ -116,9 +116,11 @@ Sub Marcar(Optional ByVal pCodAlumno As Long = -1)
     With rsMarcar
         If .State = 1 Then .Close
         If pCodAlumno >= 0 Then
+            ' Filtra por alumno específico (solo lectura, usado en frmAnalisisDeCuotas)
             .Open "SELECT * FROM marcas WHERE codalumno=" & pCodAlumno & " ORDER BY codalumno", Cn, adOpenStatic, adLockReadOnly
         Else
-            .Open "SELECT * FROM marcas ORDER BY codalumno", Cn, adOpenStatic, adLockReadOnly
+            ' Carga todas las marcas con cursores de escritura (usado en frmClave para AddNew/Update)
+            .Open "SELECT * FROM marcas ORDER BY codalumno", Cn, adOpenDynamic, adLockPessimistic
         End If
         .MoveFirst
     End With
