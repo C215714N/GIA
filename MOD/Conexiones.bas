@@ -16,7 +16,7 @@ End Sub
 Sub Control()
     With rsControl
         If .State = 1 Then .Close
-        .Open "SELECT * FROM Control", Cn, adOpenStatic, adLockReadOnly
+        .Open "SELECT * FROM Control", Cn, adOpenDynamic, adLockPessimistic
     End With
 End Sub
 
