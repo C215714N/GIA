@@ -447,7 +447,7 @@ Private Sub Form_Load()
     dtpHasta.Value = Date
     With Adodc
         .ConnectionString = DbCon
-        .CursorLocation = adUseServer      ' cursor de servidor: no materializa toda la tabla
+        .CursorLocation = adUseClient      ' cursor de cliente: estable con ADODC y Jet
         .CursorType = adOpenStatic         ' estatico: soporta GROUP BY y Refresh
         .LockType = adLockReadOnly         ' solo lectura
         .CacheSize = 100
