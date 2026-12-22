@@ -526,7 +526,7 @@ Private Sub Form_Load()
     AnalisisDeCuota
     If rsAnalisisDeCuenta.BOF Or rsAnalisisDeCuenta.EOF Then MsgBox "El alumno seleccionado no tiene creado un Plan de Pago", vbCritical, "Analisis de Cuotas": Exit Sub
     Historico
-    Marcar
+    Marcar CodAlumno
     Set grilla1.DataSource = rsAnalisisDeCuenta
     Set grilla2.DataSource = rsHistorico
     formatoGrilla
