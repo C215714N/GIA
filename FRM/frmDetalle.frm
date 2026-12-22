@@ -296,10 +296,20 @@ Private Sub Form_Load()
     ''' consulta de detalles de la cuenta dentro de la fecha
         With rsContabilidad
             If .State = 1 Then .Close
+            .CursorLocation = adUseServer
             If Clave = "cobranza" Then
-                .Open "SELECT Asiento, Fecha, NroFactura as Factura, Detalle, Debe, Haber FROM contabilidad WHERE cuenta='" & frmConsultarCuentas.grilla.Columns(0).Text & "' AND  Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND detalle like 'ALUMNO %' ORDER BY Fecha,asiento"
+                .Open "SELECT Asiento, Fecha, NroFactura AS Factura, Detalle, Debe, Haber " & _
+                      "FROM contabilidad " & _
+                      "WHERE cuenta='" & frmConsultarCuentas.grilla.Columns(0).Text & "' " & _
+                        "AND Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# " & _
+                        "AND Detalle LIKE 'ALUMNO %' " & _
+                      "ORDER BY Fecha, Asiento", Cn, adOpenForwardOnly, adLockReadOnly
             Else
-                .Open "SELECT Asiento, Fecha, NroFactura as Factura, Detalle, Debe, Haber FROM contabilidad WHERE cuenta='" & frmConsultarCuentas.grilla.Columns(0).Text & "' AND  Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# ORDER BY Fecha,asiento"
+                .Open "SELECT Asiento, Fecha, NroFactura AS Factura, Detalle, Debe, Haber " & _
+                      "FROM contabilidad " & _
+                      "WHERE cuenta='" & frmConsultarCuentas.grilla.Columns(0).Text & "' " & _
+                        "AND Fecha BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# " & _
+                      "ORDER BY Fecha, Asiento", Cn, adOpenForwardOnly, adLockReadOnly
             End If
         End With
         ''' carga consulta en grilla y le aplica un formato
