@@ -242,8 +242,12 @@ Private Sub Form_Load()
     Dim busca As String
     Adodc.CursorLocation = adUseClient
     Adodc.ConnectionString = DbCon
-    Adodc.RecordSource = "SELECT id, Nya as [Apellido y Nombres], tipoDoc as [Tipo], DNI as [N°], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, Capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, Fechasus, Observaciones, Manuales, DchoExamen, TotalMatricula, NroFactura FROM suscripciones WHERE [Nya] like '" & busca & "'"
-    Set grilla.DataSource = Adodc
+    Adodc.CursorType = adOpenStatic
+    Adodc.LockType = adLockReadOnly
+    Adodc.CacheSize = 100
+    Adodc.RecordSource = ""
+    Adodc.Refresh
+    Set grilla.DataSource = Nothing
     formatoGrilla
 End Sub
 Private Sub cmdAceptar_Click()
@@ -382,13 +386,18 @@ End Sub
 Private Sub txtBuscar_Change()
     If txtBuscar.Text = "" Then
         cmdAceptar.Enabled = False
+        Adodc.RecordSource = ""
+        Adodc.Refresh
+        Set grilla.DataSource = Nothing
     Else
         cmdAceptar.Enabled = True
+        If Len(Trim(txtBuscar.Text)) >= 2 Then
+            busca = UCase(Trim(txtBuscar.Text)) & "%"
+            Adodc.RecordSource = "SELECT TOP 200 id, Nya as [Apellido y Nombres], tipoDoc as [Tipo], DNI as [Nro], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, Capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, Fechasus, Observaciones, Manuales, DchoExamen, TotalMatricula, NroFactura FROM suscripciones WHERE dni LIKE '" & busca & "' OR [nya] LIKE '" & busca & "' ORDER BY nya, dni"
+            Adodc.Refresh
+            Set grilla.DataSource = Adodc
+        End If
     End If
-    busca = UCase(Trim(txtBuscar.Text)) & "%"
-    Adodc.RecordSource = "SELECT id, Nya as [Apellido y Nombres], tipoDoc as [Tipo], DNI as [N°], Direccion, CP, Localidad, Nacionalidad, Edad, FechaNac, Capac as [Capacitacion], Asistente, Tel1, Tel2, Tel3, Tel4, PTel1, PTel2, PTel3, PTel4, TotalCurso, Cuotas, GastoAdm, Fechasus, Observaciones, Manuales, DchoExamen, TotalMatricula, NroFactura FROM suscripciones WHERE dni LIKE '" & busca & "' OR [nya] LIKE '" & busca & "' ORDER BY nya, dni"
-    Adodc.Refresh
-    Adodc.Refresh
     formatoGrilla
 End Sub
 Sub formatoGrilla()
