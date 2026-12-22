@@ -557,6 +557,7 @@ Private Sub grilla_Click()
         lblSaldoAnterior.Caption = FormatCurrency(SaldoAnterior)
     End If
     rsCuentas.Close
+    rsContabilidad.Close
 End Sub
 
 Sub formatoGrilla()
