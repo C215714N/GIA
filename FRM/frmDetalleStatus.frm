@@ -388,36 +388,26 @@ Private Sub cmbFiltroPDP_Change()
         If .State = 1 Then .Close
         .Open "SELECT codalumno as Codigo, min(nrocuota) as Cuota,sum(deudatotal) as Deuda, sum(cuotasdebidas)*30-30 as Categoria FROM plandepago WHERE cuotasdebidas=1 AND categoria =" & Int(cmbFiltroPDP.Text) & " GROUP BY codalumno", Cn, adOpenDynamic, adLockPessimistic
         Set GrillaPlanDePago.DataSource = rsPlanDePago
-        
     End With
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
-    
     With rsMarcar
         If .State = 1 Then .Close
         .Open "SELECT codalumno as Codigo,Cuota,Deuda,Cantidadcuotas *30-30 as Categoria FROM marcas WHERE deuda>1 ORDER BY codalumno", Cn, adOpenDynamic, adLockPessimistic
         Set GrillaMarcas.DataSource = rsMarcar
-       
     End With
-    
     With rsPlanDePago
         If .State = 1 Then .Close
         .Open "SELECT codalumno as Codigo, min(nrocuota) as Cuota,sum(deudatotal) as Deuda, sum(cuotasdebidas)*30-30 as Categoria FROM plandepago WHERE cuotasdebidas=1 GROUP BY codalumno", Cn, adOpenDynamic, adLockPessimistic
         Set GrillaPlanDePago.DataSource = rsPlanDePago
-        
     End With
-    
      lblTotalMarcas.Caption = rsMarcar.RecordCount
      lblTotalPlanDePago.Caption = rsPlanDePago.RecordCount
-     
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmStatus.Enabled = True
 End Sub
-
 Private Sub txtFiltroPDP_KeyPress(KeyAscii As Integer)
         Dim c As Integer
         c = Int(txtFiltroPDP.Text)

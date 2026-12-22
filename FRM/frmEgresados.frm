@@ -282,19 +282,15 @@ Attribute VB_Exposed = False
 Private Sub cmdConsultar_Click()
     Dim desde As Date
     Dim hasta As Date
-    
     desde = Format(dtpDesde.Value, "mm/dd/yyyy")
     hasta = Format(dtpHasta.Value, "mm/dd/yyyy")
-    
     With rsEgresados
         If .State = 1 Then .Close
-        
         If optBuscar(0).Value = True Then
             .Open "SELECT nya as Alumno,DNI,Fechanac as [Fecha Nacimiento],capac as Curso, Nacionalidad,v.codalumno FROM Verificaciones as V,Egresados as E WHERE v.codalumno=e.codalumno AND fecha BETWEEN #" & desde & "# AND #" & hasta & "# ORDER BY nya,fecha", Cn, adOpenDynamic, adLockPessimistic
         Else
             .Open "SELECT nya as Alumno,DNI,Fechanac as [Fecha Nacimiento],capac as Curso,Nacionalidad,v.codalumno FROM Verificaciones as V,Egresados as E WHERE v.codalumno=e.codalumno AND fecha BETWEEN #" & desde & "# AND #" & hasta & "# ORDER BY capac,fecha", Cn, adOpenDynamic, adLockPessimistic
         End If
-        
         Set grilla.DataSource = rsEgresados
         grilla.Columns(1).Width = 800
         grilla.Columns(2).Width = 1500
@@ -302,11 +298,8 @@ Private Sub cmdConsultar_Click()
         grilla.Columns(3).Width = 2800
         grilla.Columns(5).Width = 0
     End With
-    
     Label3.Caption = rsEgresados.RecordCount & " Alumnos"
-
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     dtpDesde.Day = 1
@@ -314,7 +307,6 @@ Private Sub Form_Load()
     dtpDesde.Year = Year(Date)
     dtpHasta.Value = Date
 End Sub
-
 Private Sub grilla_DblClick()
     frmExamenes.Show
     frmExamenes.lblOrigen.Caption = "Egresados"
@@ -326,17 +318,14 @@ Private Sub grilla_DblClick()
             frmExamenes.txtAlumno.Text = !NyA
             frmExamenes.txtCurso.Text = !capac
         End With
-    
         With rsExamenes
             If .State = 1 Then .Close
             .Open "SELECT Fecha, Modulo as Modulo, teorico as [Examen Teorico], practico as [Examen Practico], Promedio FROM examenes WHERE codalumno=" & CodAlumno & " ORDER BY fecha,id", Cn, adOpenDynamic, adLockPessimistic
         End With
-        
         Set frmExamenes.grilla.DataSource = rsExamenes
         frmExamenes.grilla.Columns(0).Width = 1000
         frmExamenes.grilla.Columns(2).Width = 1400
         frmExamenes.grilla.Columns(3).Width = 1400
-        
         frmExamenes.txtCodigo.Enabled = False
         frmExamenes.cmdAgregar.Enabled = False
         Me.Enabled = False

@@ -263,10 +263,8 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
 Private Sub cmdAgregar_Click()
     If txtCodAlumno.Text = "" Then MsgBox "Ingrese el codigo de alumno a agregar en el curso", vbCritical + vbOKOnly, "Gestion de Alumnos": txtCodAlumno.SetFocus: Exit Sub
-    
     On Error GoTo LineaError
     '''comprueba q no esta el alumno asignado a un curso
     With rsAlumnosArmado
@@ -281,25 +279,20 @@ Private Sub cmdAgregar_Click()
         Else
             MsgBox "El alumno ya tiene asignado un curso", vbCritical + vbOKOnly, "Gestion de Alumnos"
         End If
-        
         .Close
         .Open "SELECT v.nya as Alumnos,v.codalumno FROM verificaciones as v,alumnosdearmado as a WHERE v.codalumno=a.codalumno AND a.grupo=" & CodCurso, Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     Set grilla.DataSource = rsAlumnosArmado
     grilla.Columns(0).Width = 3000
     grilla.Columns(1).Width = 0
     txtCodAlumno.Text = ""
     txtCodAlumno.SetFocus
-
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdQuitar_Click()
     On Error GoTo LineaError
     If MsgBox("¿Esta seguro que desea quitar al alumno " & grilla.Columns(0).Text & " del grupo?", vbYesNo + vbQuestion, "Gestion de Alumnos") = vbYes Then
         Label4.Caption = grilla.Columns(1).Text
-        
         '''carga a los alumnos del curso y los muestra en la grilla
         With rsAlumnosArmado
             If .State = 1 Then .Close
@@ -312,14 +305,12 @@ Private Sub cmdQuitar_Click()
             .Close
             .Open "SELECT v.nya as Alumnos,v.codalumno FROM verificaciones as v,alumnosdearmado as a WHERE v.codalumno=a.codalumno AND a.grupo=" & CodCurso, Cn, adOpenDynamic, adLockPessimistic
         End With
-    
         Set grilla.DataSource = rsAlumnosArmado
         grilla.Columns(0).Width = 3000
         grilla.Columns(1).Width = 0
     End If
 LineaError: ErrCode Err
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     '''carga a los alumnos del curso y los muestra en la grilla
@@ -327,12 +318,10 @@ Private Sub Form_Load()
         If .State = 1 Then .Close
         .Open "SELECT v.nya as Alumnos,v.codalumno FROM verificaciones as v,alumnosdearmado as a WHERE v.codalumno=a.codalumno AND a.grupo=" & CodCurso & " ORDER BY nya", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
     Set grilla.DataSource = rsAlumnosArmado
     grilla.Columns(0).Width = 3000
     grilla.Columns(1).Width = 0
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmGruposArmado.Enabled = True
 End Sub

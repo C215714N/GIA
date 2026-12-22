@@ -288,13 +288,10 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Private Sub cmdBuscar_Click()
     If dtpDesde.Value > dtpHasta.Value Then MsgBox "Revise las fechas", vbCritical: dtpDesde.SetFocus: Exit Sub
-    
     Dim fecha1 As Date
     Dim fecha2 As Date
-    
     fecha1 = Format(dtpDesde.Value, "mm/dd/yyyy")
     fecha2 = Format(dtpHasta.Value, "mm/dd/yyyy")
-
     With rsBajas
         If .State = 1 Then .Close
         .Open "SELECT distinct v.CodAlumno,v.nya as Alumno, capac as Curso,Deuda as [Valor de Cuota],sitcartera * -1 as [Sit Cartera], b.NroCuota,Fecha,Motivo, PagoBaja FROM verificaciones as v,bajas as b,plandepago WHERE v.codalumno=b.codalumno AND v.codalumno=plandepago.codalumno AND fechapago BETWEEN #" & fecha1 & "# AND #" & fecha2 & "# AND tipodepago='BAJA' ORDER BY fecha,v.codalumno", Cn, adOpenDynamic, adLockPessimistic
@@ -304,7 +301,6 @@ Private Sub cmdBuscar_Click()
         lblCantidadBajas.Caption = rsBajas.RecordCount & " Alumnos"
     End With
 End Sub
-
 Private Sub cmdImprimir_Click()
     dtrBajas.Show
     dtrBajas.Caption = "Informe de Bajas"
@@ -313,11 +309,9 @@ Private Sub cmdImprimir_Click()
     dtrBajas.Sections("Seccion4").Controls("lbldesde").Caption = dtpDesde.Value
     dtrBajas.Sections("Seccion4").Controls("lblhasta").Caption = dtpHasta.Value
     dtrBajas.Sections("Seccion4").Controls("lblalumnos").Caption = lblCantidadBajas.Caption
-
     Set dtrBajas.DataSource = rsBajas
     Me.Enabled = False
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     dtpDesde.Value = Date

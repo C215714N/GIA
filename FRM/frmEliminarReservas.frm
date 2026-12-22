@@ -96,10 +96,8 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Private Sub cmdEliminar_Click()
     'Elimina los datos anteriores
-
     Dim feha As Date
     fecha = Format(DTP.Value, "mm/dd/yyyy")
-
     If MsgBox("¿Desea eliminar la base de datos anterior al " & DTP.Value & "?", vbYesNo, "Reservas") = vbYes Then
         With rsEliminar
             If .State = 1 Then .Close
@@ -119,4 +117,3 @@ Private Sub Form_Load()
     Centrar Me
     DTP.Value = Date
 End Sub
-

@@ -195,35 +195,28 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
 Private Sub Form_Load()
     Centrar Me
 End Sub
-
 Private Sub txtCodigo_KeyPress(keyAscii As Integer)
     On Error GoTo LineaError
     If keyAscii = 13 Then
         If txtCodigo.Text = "" Then MsgBox "Ingrese el codigo del alumno", vbOKOnly, "GIA - Examenes": txtCodigo.SetFocus: Exit Sub
-      
         With rsVerificaciones
             If .State = 1 Then .Close
             .Open "SELECT nya,capac FROM verificaciones WHERE codalumno=" & Int(txtCodigo.Text), Cn, adOpenDynamic, adLockPessimistic
             txtAlumno.Text = !NyA
             txtCurso.Text = !capac
         End With
-
-      
         With rsExamenes
             If .State = 1 Then .Close
             .Open "SELECT FechaRetiro, Modulo, Retiro FROM examenes WHERE codalumno=" & Int(txtCodigo.Text) & " AND retiro<> ''", Cn, adOpenDynamic, adLockPessimistic
         End With
-
       Set grilla.DataSource = rsExamenes
       formatoGrilla
     End If
 LineaError: ErrCode Err
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 2 Step 1

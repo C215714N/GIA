@@ -195,7 +195,6 @@ Private Sub cmdAlumnos_Click()
     ''' control de curso
     If cmbDia.Text = "" Then MsgBox "Primero elija un dia de cursada", vbCritical + vbOKOnly, "Administracion de Grupos de Armado": cmbDia.SetFocus: Exit Sub
     If cmbHorario.Text = "" Then MsgBox "Debe elegir un horario de cursada", vbOKOnly + vbCritical, "Administracion de Grupos de Armado": cmbHorario.SetFocus: Exit Sub
-    
     ''' busca el curso
     With rsGruposDeArmado
         If .State = 1 Then .Close
@@ -204,19 +203,16 @@ Private Sub cmdAlumnos_Click()
         .MoveFirst
         CodCurso = !ID
     End With
-    
     '''muestra formulario de gestion de alumnos del curso
     frmGestionAlumnos.Show
     frmGestionAlumnos.lblDia.Caption = cmbDia.Text
     frmGestionAlumnos.lblHorario.Caption = cmbHorario.Text
     Me.Enabled = False
 End Sub
-
 Private Sub cmdEliminar_Click()
 ''' comprobacion de informacion
     If cmbDia.Text = "" Then MsgBox "Debe elegir un dia", vbOKOnly + vbCritical, "Grupos de Armado": cmbDia.SetFocus: Exit Sub
     If cmbHorario.Text = "" Then MsgBox "Debe elegir un horario", vbOKOnly + vbCritical, "Grupos de Armado": cmbHorario.SetFocus: Exit Sub
-    
     '''agrega grupo
     If MsgBox("Elminar el grupo del dia " & cmbDia.Text & " a las " & cmbHorario.Text & "?", vbYesNo + vbQuestion, "Grupos de Armado") = vbYes Then
         With rsGruposDeArmado
@@ -229,14 +225,11 @@ Private Sub cmdEliminar_Click()
         End With
     End If
     MsgBox "El grupo fue eliminado exitosamente", , "Grupos de Armado"
-
 End Sub
-
 Private Sub cmdNuevo_Click()
 ''' comprobacion de informacion
     If cmbDia.Text = "" Then MsgBox "Debe elegir un dia", vbOKOnly + vbCritical, "Grupos de Armado": cmbDia.SetFocus: Exit Sub
     If cmbHorario.Text = "" Then MsgBox "Debe elegir un horario", vbOKOnly + vbCritical, "Grupos de Armado": cmbHorario.SetFocus: Exit Sub
-    
     '''agrega grupo
     If MsgBox("¿Crear un grupo el dia " & cmbDia.Text & " a las " & cmbHorario.Text & "?", vbYesNo + vbQuestion, "Grupos de Armado") = vbYes Then
         With rsGruposDeArmado
@@ -252,7 +245,6 @@ Private Sub cmdNuevo_Click()
         MsgBox "El grupo fue creado exitosamente", , "Grupos de Armado"
     End If
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
 End Sub

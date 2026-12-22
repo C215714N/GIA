@@ -123,19 +123,14 @@ Private Sub cmdAceptar_Click()
     End With
     frmEquipos.Hide
 End Sub
-
 Private Sub cmdCancelar_Click()
     frmEquipos.Hide
 End Sub
-
-
 Private Sub Form_Activate()
     Centrar Me
     Equipos
     txtPCs.Text = rsEquipos!Equipos
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmEquipos.Hide
 End Sub
-
