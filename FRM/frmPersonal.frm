@@ -621,22 +621,17 @@ Option Compare Text
 Private Sub cmbTipoDoc_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then txtDNI.SetFocus
 End Sub
-
 Private Sub cmdBuscar_Click()
     frmBuscarPersonal.Show
     Me.Enabled = False
-    
 End Sub
-
 Private Sub cmdCancelar_Click()
     HabilitarCuadros True, False
     HabilitarBotones True, False
 End Sub
-
 Private Sub cmdCerrar_Click()
     Unload Me
 End Sub
-
 Private Sub cmdGrabar_Click()
     If txtNya.Text = "" Then MsgBox "Debe ingresar un Nombre de Empleado", vbOKOnly + vbInformation, "Personal": txtNya.SetFocus: Exit Sub
     If cmbTipoDoc.Text = "" Then MsgBox "Debe ingresar un Tipo de Documento", vbOKOnly + vbInformation, "Personal": cmbTipoDoc.SetFocus: Exit Sub
@@ -646,9 +641,7 @@ Private Sub cmdGrabar_Click()
     If txtTelCasa.Text = "" Then MsgBox "Debe ingresar un Telefono", vbOKOnly + vbInformation, "Personal": txtTelCasa.SetFocus: Exit Sub
     If txtTelCel.Text = "" Then MsgBox "Debe ingresar un Telefono", vbOKOnly + vbInformation, "Personal": txtTelCel.SetFocus: Exit Sub
     If dtcCargo.Text = "" Then MsgBox "Debe ingresar un Cargo", vbOKOnly + vbInformation, "Personal": dtcCargo.SetFocus: Exit Sub
-    
     On Error GoTo LineaError
-    
     If Modi = False Then
         With rsPersonal
             .Requery
@@ -687,10 +680,8 @@ Private Sub cmdGrabar_Click()
     HabilitarBotones True, False
     HabilitarCuadros True, False
     Limpiar
-
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdModificar_Click()
     If txtNya.Text = "" Then
         MsgBox "Primero debe Buscar un Empleado", vbOKOnly, "Personal"
@@ -702,7 +693,6 @@ Private Sub cmdModificar_Click()
         Modi = True
     End If
 End Sub
-
 Private Sub cmdNuevo_Click()
     HabilitarBotones False, True
     HabilitarCuadros False, True
@@ -710,19 +700,15 @@ Private Sub cmdNuevo_Click()
     txtNya.SetFocus
     Modi = False
 End Sub
-
 Private Sub dtcCargo_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then dtpFechaIngreso.SetFocus
 End Sub
-
 Private Sub dtpFechaIngreso_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then cmdGrabar.SetFocus
 End Sub
-
 Private Sub dtpFechaNacimiento_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then dtcCargo.SetFocus
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     Personal
@@ -734,11 +720,9 @@ Private Sub Form_Load()
     dtcCargo.BoundColumn = "cargo"
     dtcCargo.ListField = "cargo"
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     Unload Me
 End Sub
-
 Sub HabilitarBotones(estado1 As Boolean, estado2 As Boolean)
     cmdNuevo.Enabled = estado1
     cmdModificar.Enabled = estado1
@@ -747,7 +731,6 @@ Sub HabilitarBotones(estado1 As Boolean, estado2 As Boolean)
     cmdCancelar.Enabled = estado2
     cmdCerrar.Enabled = estado1
 End Sub
-
 Sub HabilitarCuadros(estado1 As Boolean, estado2 As Boolean)
     txtNya.Locked = estado1
     cmbTipoDoc.Locked = estado1
@@ -760,7 +743,6 @@ Sub HabilitarCuadros(estado1 As Boolean, estado2 As Boolean)
     dtpFechaIngreso.Enabled = estado2
     dtcCargo.Locked = estado1
 End Sub
-
 Sub Limpiar()
     txtNya.Text = ""
     txtDireccion.Text = ""
@@ -772,29 +754,22 @@ Sub Limpiar()
     dtpFechaIngreso.Value = Date
     dtcCargo.Text = ""
 End Sub
-
 Private Sub txtDireccion_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then txtLocalidad.SetFocus
 End Sub
-
 Private Sub txtDNI_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then txtDireccion.SetFocus
-    
     If keyAscii = 46 Then keyAscii = 0
 End Sub
-
 Private Sub txtLocalidad_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then txtTelCasa.SetFocus
 End Sub
-
 Private Sub txtNya_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then cmbTipoDoc.SetFocus
 End Sub
-
 Private Sub txtTelCasa_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then txtTelCel.SetFocus
 End Sub
-
 Private Sub txtTelCel_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then dtpFechaNacimiento.SetFocus
 End Sub

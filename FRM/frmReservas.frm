@@ -605,7 +605,6 @@ Attribute VB_Exposed = False
 Dim Index As String
 Dim BuscarAlumno As Boolean
 Option Compare Text
-
 Private Sub btnAgregar_Click()
     dtcAlumno.Visible = True
     btnAceptar.Enabled = True
@@ -618,9 +617,7 @@ Private Sub btnAgregar_Click()
     cmdCancelar.Enabled = True
     cmdBuscar.Enabled = False
     BuscarAlumno = False
-    
 End Sub
-
 Private Sub btnAsistencia_Click()
     dtcAlumno.Visible = True
     dtcAlumno.Enabled = False
@@ -630,7 +627,6 @@ Private Sub btnAsistencia_Click()
     btnAceptar.Enabled = False
     txtAsistencia.SetFocus
 End Sub
-
 Private Sub btnEliminar_Click()
     On Error GoTo LineaError
      a = MsgBox("¿Esta seguro que desea eliminar al alumno " & grilla.Columns(0).Text & "?", vbYesNo, "Eliminar Seleccion")
@@ -646,42 +642,33 @@ Private Sub btnEliminar_Click()
              Reservas
          End With
     End If
-    
 LineaError: ErrCode Err
 End Sub
-
 Private Sub Reservas()
     dtcAlumno.Visible = False
     lblNyA.Visible = False
     btnAceptar.Enabled = False
     btnEliminar.Enabled = False
     btnAsistencia.Enabled = True
-
 Dim fecha As Date
 fecha = Format(MonthView1.Value, "mm/dd/yyyy")
-
     With rsVerificaciones
         If .State = 1 Then .Close
         .Open "SELECT codalumno,(nya + ' - ' + capac) as alumno FROM verificaciones WHERE capac " + informatica + " ORDER BY nya", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
         ''' carga alumnos en DataCombo
     Set dtcAlumno.RowSource = rsVerificaciones
     dtcAlumno.BoundColumn = "alumno"
     dtcAlumno.ListField = "alumno"
-    
-    
     With rsReservas
         If .State = 1 Then .Close
         .Open "SELECT nya as [Apellido y Nombre], pa as [P/A],Fecha, hora as Horario FROM Reservas WHERE fecha=#" & fecha & "# AND hora ='" & Index & "' ORDER BY nya", Cn, adOpenDynamic, adLockPessimistic
         If .BOF Or .EOF Then lblreservas.Caption = 0: lblAsistencia.Visible = False: txtAsistencia.Text = "": txtAsistencia.Visible = False: btnAgregar.Enabled = True: btnEliminar.Enabled = False: btnAsistencia.Enabled = False:  Exit Sub
     End With
-    
     Set grilla.DataSource = rsReservas
     formatoGrilla
     lblreservas.Caption = rsReservas.RecordCount
     Equipos
-    
     If Int(lblreservas.Caption) >= rsEquipos!Equipos Then
         btnAgregar.Enabled = False
     Else
@@ -704,7 +691,6 @@ Private Sub cmdBuscar_Click()
     cmdCancelar.Enabled = False
     cmdBuscar.Enabled = True
 End Sub
-
 Private Sub cmdCancelar_Click()
     dtcAlumno.Visible = False
     btnAceptar.Enabled = False
@@ -716,7 +702,6 @@ Private Sub cmdCancelar_Click()
     cmdCancelar.Enabled = False
     cmdBuscar.Enabled = True
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     MonthView1.Value = Date
@@ -725,14 +710,11 @@ Private Sub Form_Load()
         If .State = 1 Then .Close
         .Open "SELECT max(codalumno),nya,(nya + ' - ' + capac) as Alumno, capac FROM verificaciones WHERE capac " + informatica + " GROUP BY nya,capac ORDER BY nya", Cn, adOpenDynamic, adLockPessimistic
     End With
-
         ''' carga alumnos en DataCombo
     Set dtcAlumno.RowSource = rsVerificaciones
     dtcAlumno.BoundColumn = "alumno"
     dtcAlumno.ListField = "alumno"
-
 End Sub
-
 Private Sub grilla_Click()
     lblNyA.Visible = True
     dtcAlumno.Text = grilla.Columns(0).Text
@@ -740,58 +722,46 @@ Private Sub grilla_Click()
     btnEliminar.Enabled = True
     btnAsistencia.Enabled = True
     dtcAlumno.Enabled = False
-
 End Sub
-
 Private Sub MonthView1_DateClick(ByVal DateClicked As Date)
     Reservas
 End Sub
-
 Private Sub rbt1_Click()
     Index = rbt1.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub rbt2_Click()
     Index = rbt2.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub rbt3_Click()
     Index = rbt3.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub rbt4_Click()
     Index = rbt4.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub rbt5_Click()
     Index = rbt5.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub rbt6_Click()
     Index = rbt6.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub rbt7_Click()
     Index = rbt7.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub rbt8_Click()
     Index = rbt8.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub rbt9_Click()
     Index = rbt9.Caption
     Reservas ' Modulo que busca la reserva actual
 End Sub
-
 Private Sub btnAceptar_Click()
     '''control de errores
 On Error GoTo Error
@@ -803,7 +773,6 @@ If BuscarAlumno = False Then
         .Find "alumno='" & dtcAlumno.Text & "'"
         lblCodalumno.Caption = !CodAlumno
     End With
-
     With rsReservas
         If .State = 1 Then .Close
         .Open "SELECT * FROM reservas", Cn, adOpenDynamic, adLockPessimistic
@@ -811,7 +780,6 @@ If BuscarAlumno = False Then
             .AddNew
             !NyA = dtcAlumno.Text
             !fecha = MonthView1.Value
-           
             If rbt1.Value = True Then
                 !hora = rbt1.Caption
             ElseIf rbt2.Value = True Then
@@ -836,7 +804,6 @@ If BuscarAlumno = False Then
             .Update
             .Close
     End With
-    
     'Determina el estado de los botones
     btnAceptar.Enabled = False
     dtcAlumno.Visible = False
@@ -855,30 +822,23 @@ Else
         .Find "alumno='" & dtcAlumno.Text & "'"
         lblCodalumno.Caption = !CodAlumno
     End With
-
-    
     With rsReservas
         If .State = 1 Then .Close
             .Open "SELECT nya as [Apellido y Nombre], pa as [P/A],Fecha, hora as Horario FROM Reservas WHERE codalumno=" & Int(lblCodalumno.Caption) & " ORDER BY  fecha desc,hora", Cn, adOpenDynamic, adLockPessimistic
             Set grilla.DataSource = rsReservas
             lblreservas.Caption = rsReservas.RecordCount
     End With
-   
     formatoGrilla
-
     With rsVerificaciones
         If .State = 1 Then .Close
         .Open "SELECT codalumno,(nya + ' - ' + capac) as alumno FROM verificaciones WHERE capac " + informatica + " ORDER BY nya", Cn, adOpenDynamic, adLockPessimistic
     End With
-    
         ''' carga alumnos en DataCombo
     Set dtcAlumno.RowSource = rsVerificaciones
     dtcAlumno.BoundColumn = "alumno"
     dtcAlumno.ListField = "alumno"
-
 End If
 End Sub
-
 Private Sub txtAsistencia_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then
         With rsReservas
@@ -893,7 +853,6 @@ Private Sub txtAsistencia_KeyPress(keyAscii As Integer)
         End With
     End If
 End Sub
-
 Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 3 Step 1
@@ -909,4 +868,3 @@ Sub formatoGrilla()
     grilla.Columns(2).Width = 1200
     grilla.Columns(3).Width = 800
 End Sub
-

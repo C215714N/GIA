@@ -463,7 +463,6 @@ Private Sub Form_Load()
 End Sub
 Private Sub cmbTipoPago_KeyPress(keyAscii As Integer)
     txtComision.Enabled = False
-    
     If keyAscii = 13 And cmbTipoPago.Text = "Comision" Then
         txtComision.Enabled = True
         txtComision.SetFocus
@@ -471,12 +470,10 @@ Private Sub cmbTipoPago_KeyPress(keyAscii As Integer)
         txtNroFactura.SetFocus
     End If
 End Sub
-
 Private Sub cmdCobrar_Click()
     If cmbTipoPago.Text = "" Then MsgBox "Debe elegir un Tipo de Pago", vbOKOnly + vbInformation, "Pago de Cuota": cmbTipoPago.SetFocus: Exit Sub
     If txtNroFactura.Text = "" Then MsgBox "Debe agregar un numero de factura", vbOKOnly + vbInformation, "Pago de Cuota": txtNroFactura.SetFocus: Exit Sub
     If txtMonto.Text = "" Then MsgBox "Debe agregar un monto a pagar", vbOKOnly + vbInformation, "Pago de Cuota": txtMonto.SetFocus: Exit Sub
-
     On Error GoTo continuar
     Cobranza
     With rsCobranza
@@ -544,7 +541,6 @@ continuar:
     planPago
     Unload Me
 End Sub
-
 Private Sub cmdSalir_Click()
     With rsContabilidadTemp
         .Requery
@@ -572,18 +568,15 @@ Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     End With
     planPago
 End Sub
-
 Private Sub txtComision_KeyPress(keyAscii As Integer)
     If keyAscii = 13 Then SendKeys "{TAB}"
 End Sub
-
 Private Sub txtMonto_KeyPress(keyAscii As Integer)
 If keyAscii = 13 Then
     revision
     cmdCobrar.Enabled = True
     txtTotalPago.Text = CCur(txtTotalPago.Text) + CCur(txtMonto.Text)
     txtResta.Text = FormatCurrency(txtResta.Text) - FormatCurrency(txtMonto.Text)
-    
     If Val(txtResta.Text) = 0 Then
         cmbTipoPago.Enabled = False
     ElseIf Val(txtResta.Text) < 0 Then
@@ -593,7 +586,6 @@ If keyAscii = 13 Then
         txtMonto.SetFocus
         Exit Sub
     End If
-    
     tipoPago = cmbTipoPago.Text
     If tipoPago = "Comision" Then
         bajarAsiento tipoPago
@@ -602,7 +594,6 @@ If keyAscii = 13 Then
         tipoPago = "Efectivo"
     End If
     bajarAsiento tipoPago
-
     If Val(txtResta.Text) = 0 Then
         cmdCobrar.SetFocus
     Else
@@ -626,14 +617,12 @@ Sub planPago()
     frmCobranza.cmdPagar.Enabled = False
     cmdCobrar.Enabled = False
 End Sub
-
 Sub formatoGrilla()
     grilla.Columns(0).Width = 0
     grilla.Columns(1).Width = 0
     grilla.Columns(4).Width = 0
     grilla.Columns(2).Width = 800
     grilla.Columns(6).Width = 0
-
 End Sub
 Private Sub txtNroFactura_KeyPress(keyAscii As Integer)
     continue keyAscii
@@ -665,7 +654,6 @@ Sub bajarAsiento(tipoPago)
             !Cuenta = "DEBITO TARJETA CREDITO"
         Else: !Cuenta = "Descuento"
         End If
-        
         If tipoPago = "Comision" Or tipoPago = "Salida" Then
             !Detalle = "COMISION CUOTA " & frmCobranza.txtNroCuota.Text & " ALUMNO " & frmCobranza.lblCodAlumno.Caption
         Else:
@@ -675,4 +663,3 @@ Sub bajarAsiento(tipoPago)
     End With
     Adodc.Refresh
 End Sub
-

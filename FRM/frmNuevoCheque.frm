@@ -271,7 +271,6 @@ Private Sub cmdAgregar_Click()
     If txtNroCheque.Text = "" Then MsgBox "Debe agregar el numero del cheque", vbCritical, "Cheques": txtNroCheque.SetFocus: Exit Sub
     If txtMonto.Text = "" Then MsgBox "Debe agregar el monto", vbCritical, "Cheques": txtMonto.SetFocus: Exit Sub
     If cmbFirma.Text = "" Then MsgBox "Debe agregar el firmante", vbCritical, "Cheques": cmbFirma.SetFocus: Exit Sub
-
     With rsCheques
         If .State = 1 Then .Close
         .Open "SELECT * FROM cheques", Cn, adOpenDynamic, adLockPessimistic
@@ -285,7 +284,6 @@ Private Sub cmdAgregar_Click()
         !estado = "SIN DEPOSITAR"
         .Update
     End With
-    
     If MsgBox("¿Desea ingresar otro cheque?", vbQuestion + vbYesNo, "Cheques") = vbYes Then
         txtDestinatario.Text = ""
         txtMonto.Text = ""
@@ -295,32 +293,25 @@ Private Sub cmdAgregar_Click()
     End If
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdCancelar_Click()
     Unload Me
 End Sub
-
 Private Sub DTPFecha_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     DTPFecha.Value = Date
 End Sub
-
 Private Sub txtDestinatario_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub
-
 Private Sub txtFirma_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub
-
 Private Sub txtMonto_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub
-
 Private Sub txtNroCheque_KeyPress(keyAscii As Integer)
     Continue keyAscii
 End Sub

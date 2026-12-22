@@ -156,7 +156,6 @@ Attribute VB_Exposed = False
 Private Sub cmdReingresar_Click()
     If txtCodViejo.Text = "" Then MsgBox "Ingrese el codigo actual del alumno", vbCritical, "Control de Reingresos de Alumnos": txtCodViejo.SetFocus: Exit Sub
     If txtCodNuevo.Text = "" Then MsgBox "Ingrese el nuevo codigo del alumno", vbCritical, "Control de Reingresos de Alumnos": txtCodNuevo.SetFocus: Exit Sub
-    
     With rsLibro
         If .State = 1 Then .Close
         .Open "SELECT * FROM librodeaula WHERE codalumno=" & Int(txtCodViejo.Text), Cn, adOpenDynamic, adLockPessimistic
@@ -173,15 +172,12 @@ Private Sub cmdReingresar_Click()
         txtCodViejo.SetFocus
     End With
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
 End Sub
-
 Private Sub txtCodNuevo_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
-
 Private Sub txtCodViejo_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub

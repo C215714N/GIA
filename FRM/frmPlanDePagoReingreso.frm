@@ -267,7 +267,6 @@ Private Sub cmdAplicar_Click()
             .AddNew
             dtpLimite.Value = dtpFecha.Value
             dtpLimite.Day = FechaLimite
-            
             !CodAlumno = frmAnalisisDeCuotas.lblCodAlumno.Caption
             !NyA = frmAnalisisDeCuotas.lblNya.Caption
             !NroCuota = Int(txtNroCuota.Text)
@@ -297,30 +296,24 @@ Private Sub cmdAplicar_Click()
         !estado = "Reingreso"
         .UpdateBatch
     End With
-    
     rsAnalisisDeCuenta.Requery
     frmAnalisisDeCuotas.formatoGrilla
     Unload Me
 LineaError: ErrCode Err
 End Sub
-
 Private Sub cmdCancelar_Click()
     Unload Me
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     Centrar Me
     frmAnalisisDeCuotas.Enabled = True
 End Sub
-
 Private Sub txtCantidadCuotas_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
-
 Private Sub txtMonto_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub
-
 Private Sub txtNroCuota_KeyPress(keyAscii As Integer)
     continue keyAscii
 End Sub

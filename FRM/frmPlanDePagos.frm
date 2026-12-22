@@ -339,7 +339,6 @@ Private Sub cmdCrearPlan_Click()
     CrearPlan
     cmdCrearPlan.Enabled = False
     txtTotalCuotas.Enabled = False
-    
     '''Agrega alumno a alumnos del mes
     With rsAlumnosDelMes
         If .State = 1 Then .Close
@@ -350,7 +349,6 @@ Private Sub cmdCrearPlan_Click()
         !totalcuotas = Int(txtTotalCuotas.Text)
         .Update
     End With
-
 '    Marcar
     If Int(txtDeuda.Text) > "1" Then
         frmComisionCuota.Show
@@ -358,14 +356,11 @@ Private Sub cmdCrearPlan_Click()
         frmComisionCuota.lblTotalCuota1.Caption = Format(txtDeuda.Text, "currency")
         Me.Enabled = False
     End If
-
 End Sub
-
 Private Sub cmdSalir_Click()
     frmVerificaciones.Enabled = True
     Unload Me
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     PlanDePago
@@ -378,12 +373,10 @@ Private Sub Form_Load()
     cmdCrearPlan.Enabled = True
     txtTotalCuotas.Enabled = True
 End Sub
-
 Private Sub Form_QueryUnload(Cancel As Integer, UnloadMode As Integer)
     frmVerificaciones.Enabled = True
     Unload Me
 End Sub
-
 Sub tabla()
     Dim NroCuota As Integer
     NroCuota = 0
@@ -399,16 +392,13 @@ Sub tabla()
     grilla.Row = 1
     grilla.ColWidth(1) = 2000
 End Sub
-
 Public Sub revisar()
     If DTPFechaVto.Value < dtpVtoDos.Value Then MsgBox ("la cuota siguiente no puede ser menor al primer vencimiento")
 End Sub
-
 Sub CrearPlan()
     With rsPlanDePago
         Dim FechaLimite As Integer
         FechaLimite = 25
-        
         Do Until NroCuota > Int(txtTotalCuotas.Text)
             .Requery
             .AddNew
@@ -423,7 +413,6 @@ Sub CrearPlan()
                 !FechaLimite = DTPFechaVto.Value
             Else: !fechavto = DTPFechaVto.Value
             End If
-            
             !deuda = txtDeuda.Text
             !totalcobrado = 0
         ''' Alumnos Becados
@@ -438,20 +427,17 @@ Sub CrearPlan()
             .Update
             grilla.Text = NroCuota
             grilla.Col = 1
-            
             If NroCuota >= 1 Then
                 grilla.Text = dtpVtoDos.Value
             Else
                 grilla.Text = DTPFechaVto.Value
             End If
-            
             grilla.Col = 2
             grilla.Text = txtDeuda.Text
             grilla.Rows = grilla.Rows + 1
             grilla.Col = 0
             grilla.Row = grilla.Row + 1
             NroCuota = NroCuota + 1
-            
         ''' Cambio de Año
             If NroCuota > txtCuotaDos.Text Then
                 If dtpVtoDos.Month = 12 Then

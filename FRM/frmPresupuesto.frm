@@ -351,7 +351,6 @@ Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 Dim ActualizarPresupuesto As Boolean
-
 Private Sub Form_Load()
     Centrar Me
     If Month(Date) = 1 Then
@@ -379,11 +378,9 @@ Private Sub Form_Load()
     Else
         cmbMonth.Text = "Diciembre"
     End If
-    
     dtpYear.Value = Date
     ActualizarPresupuesto = False
 End Sub
-
 Private Sub cmbMonth_Click()
     With rsPresupuesto
         If ActualizarPresupuesto = True Then
@@ -406,7 +403,6 @@ Private Sub cmbMonth_Click()
     formatoGrilla
     cmdInforme.Enabled = True
 End Sub
-
 Private Sub cmdInforme_Click()
     Set dtrPresupuesto.DataSource = rsPresupuesto
     dtrPresupuesto.Caption = "Presupuesto"
@@ -418,7 +414,6 @@ Private Sub cmdInforme_Click()
     dtrPresupuesto.Show
     Me.Enabled = False
 End Sub
-
 Private Sub dtpYear_Change()
     With rsPresupuesto
         If ActualizarPresupuesto = True Then
@@ -441,7 +436,6 @@ Private Sub dtpYear_Change()
     formatoGrilla
     cmdInforme.Enabled = True
 End Sub
-
 Private Sub grilla_KeyPress(KeyAscii As Integer)
     ActualizarPresupuesto = True
     If KeyAscii = 13 And grilla.Col = 2 Then
@@ -450,7 +444,6 @@ Private Sub grilla_KeyPress(KeyAscii As Integer)
         grilla.Columns(3).Text = grilla.Columns(1).Text - grilla.Columns(2).Text
     End If
 End Sub
-
 Private Sub formatoGrilla()
     Dim w As Integer
     For N = 0 To 5 Step 1

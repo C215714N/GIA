@@ -295,7 +295,6 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = False
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
 Private Sub cmbMonth_Click()
     With rsPresupuesto
         If .State = 1 Then .Close
@@ -303,13 +302,10 @@ Private Sub cmbMonth_Click()
         dtlPresupuesto.ListField = "Cuenta"
         Set dtlPresupuesto.RowSource = rsPresupuesto
     End With
-
 End Sub
-
 Private Sub cmdAgregar_Click()
     If cmbMonth.Text = "" Then MsgBox "Elija el mes del presupuesto", vbCritical, "Preparar Presupuesto": cmbMonth.SetFocus: Exit Sub
     If txtMonto.Text = "" Then MsgBox "Ingrese el monto", vbCritical, "Preparar Presupuesto": txtMonto.SetFocus: Exit Sub
-    
     With rsPresupuesto
         .Requery
         .AddNew
@@ -325,14 +321,11 @@ Private Sub cmdAgregar_Click()
         Set dtlPresupuesto.RowSource = rsPresupuesto
     End With
     txtMonto.Text = ""
-    
 End Sub
-
 Private Sub cmdCrear_Click()
     frmCrearCuenta.Show
     Me.Enabled = False
 End Sub
-
 Private Sub cmdQuitar_Click()
     With rsPresupuesto
         .Find "cuenta='" & dtlPresupuesto.Text & "'"
@@ -344,15 +337,12 @@ Private Sub cmdQuitar_Click()
         Set dtlPresupuesto.RowSource = rsPresupuesto
     End With
 End Sub
-
 Private Sub dtlCuentas_Click()
     cmdAgregar.Enabled = True
 End Sub
-
 Private Sub dtlPresupuesto_Click()
     cmdQuitar.Enabled = True
 End Sub
-
 Private Sub dtpYear_Change()
     With rsPresupuesto
         If .State = 1 Then .Close
@@ -360,9 +350,7 @@ Private Sub dtpYear_Change()
         dtlPresupuesto.ListField = "Cuenta"
         Set dtlPresupuesto.RowSource = rsPresupuesto
     End With
-
 End Sub
-
 Private Sub Form_Load()
     Centrar Me
     With rsCuentasPresupuesto
@@ -371,7 +359,4 @@ Private Sub Form_Load()
         dtlCuentas.ListField = "Cuenta"
         Set dtlCuentas.RowSource = rsCuentasPresupuesto
     End With
-
-
 End Sub
-
