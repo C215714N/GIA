@@ -105,14 +105,18 @@ Sub Marcar(Optional ByVal pCodAlumno As Long = -1)
     With rsMarcar
         If .State = 1 Then .Close
         If pCodAlumno >= 0 Then
-            ' Filtra por alumno específico (solo lectura, usado en frmAnalisisDeCuotas)
-            .Open "SELECT * FROM marcas WHERE codalumno=" & pCodAlumno & " ORDER BY codalumno", Cn, adOpenDynamic, adLockPessimistic
+            .Open "SELECT * FROM marcas " & _
+            " WHERE codalumno=" & pCodAlumno & _
+            " ORDER BY codalumno DESC", Cn, adOpenDynamic, adLockPessimistic
         Else
-            ' Carga todas las marcas con cursores de escritura (usado en frmClave para AddNew/Update)
-            .Open "SELECT * FROM marcas ORDER BY codalumno", Cn, adOpenDynamic, adLockPessimistic
+            .Open "SELECT * FROM marcas " & _
+            " ORDER BY codalumno DESC", Cn, adOpenDynamic, adLockPessimistic
         End If
+        If .BOF Or .EOF Then GoTo Continuar
         .MoveFirst
     End With
+Continuar:
+    
 End Sub
 Sub Cobranza()
     With rsCobranza
@@ -145,14 +149,9 @@ Sub Centrar(frm As Form)
     frm.Top = (MDI.Height - frm.Height) \ 4 - 500
     frm.Left = (MDI.Width - frm.Width) \ 2
 End Sub
-'================================================================================
-' OPTIMIZACION: crea indices en las tablas mas grandes para acelerar consultas.
-' Ejecutar UNA sola vez (por ejemplo desde un boton de utilidad o la ventana
-' de depuracion) sobre la base de datos productiva.
-'================================================================================
 Public Sub CrearIndices()
     Dim sql As String
-    On Error Resume Next ' se ignora "ya existe" si se vuelve a ejecutar
+    On Error Resume Next
     With Cn
         ' Contabilidad - consultas de saldos y detalle
         sql = "CREATE INDEX IX_Contabilidad_Cuenta_Fecha ON Contabilidad (Cuenta, Fecha);": .Execute sql
